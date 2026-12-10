@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Materi | Kelimutu</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .materi-shell {
+            display: flex;
+            gap: 20px;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 20px;
+            align-items: flex-start;
+        }
+        .materi-sidebar {
+            width: 270px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .sidebar-title {
+            margin: 0 0 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569;
+        }
+        .sidebar-stats {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .sidebar-stats strong {
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sidebar-item {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            line-height: 1.35;
+        }
+        .sidebar-item:hover {
+            background: #e2e8f0;
+        }
+        .sidebar-item.active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+        .materi-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .materi-panel {
+            display: none;
+        }
+        .materi-panel.active {
+            display: block;
+        }
+        .materi-panel .content-card {
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+        .materi-panel ul {
+            padding-left: 20px;
+            margin: 8px 0 12px;
+        }
+        .materi-panel li {
+            margin-bottom: 6px;
+        }
+        .download-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .download-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        @media (max-width: 820px) {
+            .materi-shell {
+                flex-direction: column;
+                padding: 14px;
+            }
+            .materi-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html"><span class="brand-mark">K</span>
+            <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+        </a>
+        <button class="menu-toggle" aria-label="Buka navigasi">☰</button>
+        <nav class="navigation">
+            <a href="../index.html">Beranda</a>
+            <a href="katalog.html">Katalog Citra</a>
+            <a href="pengolahan.html">Pengolahan Citra</a>
+            <a class="active" href="materi.html">Materi</a>
+            <a href="asisten.html">Asisten</a>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <p class="eyebrow">PUSAT PEMBELAJARAN</p>
+        <h1>Materi Pembelajaran</h1>
+        <p>Baca ringkasan materi di halaman ini atau unduh dokumen</p>
+    </section>
+
+    <div class="materi-shell">
+        <aside class="materi-sidebar" aria-label="Sidebar Materi">
+            <p class="sidebar-title">Dasbor Materi</p>
+            <div class="sidebar-stats">
+                <div>Total Modul Materi: <strong>10 Bab</strong></div>
+                <div>Dokumen Tersedia: <strong>Bab 1 – 14</strong></div>
+            </div>
+
+            <p class="sidebar-title">Daftar Bagian</p>
+            <nav class="sidebar-nav">
+                <button type="button" class="sidebar-item active" data-panel="panel-dasar" onclick="openMateriPanel('panel-dasar', this)">1. Pengantar &amp; Akuisisi Citra</button>
+                <button type="button" class="sidebar-item" data-panel="panel-warna" onclick="openMateriPanel('panel-warna', this)">2. Model Warna (RGB, YCbCr, HSV)</button>
+                <button type="button" class="sidebar-item" data-panel="panel-peningkatan" onclick="openMateriPanel('panel-peningkatan', this)">3. Histogram, CLAHE &amp; Kontras</button>
+                <button type="button" class="sidebar-item" data-panel="panel-segmentasi" onclick="openMateriPanel('panel-segmentasi', this)">4. Konvolusi, Tepi &amp; Segmentasi</button>
+                <button type="button" class="sidebar-item" data-panel="panel-kelimutu" onclick="openMateriPanel('panel-kelimutu', this)">5. Kompresi &amp; Citra Kelimutu</button>
+                <button type="button" class="sidebar-item" data-panel="panel-semua" onclick="openMateriPanel('panel-semua', this)">6. Tampilkan Semua Materi</button>
+                <button type="button" class="sidebar-item" data-panel="panel-unduhan" onclick="openMateriPanel('panel-unduhan', this)">7. Dokumen untuk Diunduh</button>
+            </nav>
+        </aside>
+
+        <main class="materi-content">
+            <!-- PANEL 1: PENGANTAR & AKUISISI CITRA -->
+            <section id="panel-dasar" class="materi-panel active">
+                <article class="content-card">
+                    <h2>Pengantar Citra Digital</h2>
+                    <p>
+                        Citra digital adalah representasi visual dari suatu objek atau pemandangan dalam bentuk data diskrit (angka) yang tersusun dalam susunan baris dan kolom agar dapat disimpan, diproses, dan ditampilkan oleh komputer.
+                    </p>
+                    <p><strong>Struktur dan Komponen Utama</strong></p>
+                    <ul>
+                        <li><strong>Piksel (Picture Element):</strong> Elemen terkecil pembentuk citra digital yang terletak pada koordinat baris dan kolom \((x, y)\).</li>
+                        <li><strong>Nilai Intensitas / Warna:</strong> Angka yang mewakili tingkat kecerahan atau warna pada tiap piksel, yang secara matematis sering ditulis sebagai fungsi \(f(x, y)\).</li>
+                        <li><strong>Resolusi:</strong> Kepadatan atau jumlah piksel yang menentukan tingkat ketajaman dan detail gambar.</li>
+                        <li><strong>Akuisisi Citra:</strong> Proses menangkap sinyal cahaya atau objek fisik melalui perangkat seperti kamera digital, scanner, atau sensor medis, lalu mengubahnya menjadi nilai diskrit melalui sampling dan kuantisasi.</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Sampling, Kuantisasi &amp; Kedalaman Bit</h2>
+                    <p>
+                        Agar citra analog dapat diproses oleh sistem digital, dilakukan dua tahap utama: <strong>sampling spasial</strong> (menentukan jumlah baris dan kolom piksel) serta <strong>kuantisasi intensitas</strong> (membulatkan nilai sinyal ke tingkat diskrit).
+                    </p>
+                    <ul>
+                        <li><strong>Kedalaman Bit (Bit Depth):</strong> Menentukan jumlah tingkat intensitas yang dapat direpresentasikan. Citra 8-bit memiliki \(2^8 = 256\) tingkat nilai (\(0\) sampai \(255\)).</li>
+                        <li><strong>Citra Biner (1-bit):</strong> Hanya memiliki dua nilai intensitas, biasanya \(0\) (hitam) dan \(1\) atau \(255\) (putih).</li>
+                        <li><strong>Citra Grayscale:</strong> Citra satu kanal keabuan tempat tiap piksel menyimpan nilai intensitas tunggal.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PANEL 2: MODEL WARNA -->
+            <section id="panel-warna" class="materi-panel">
+                <article class="content-card">
+                    <h2>Model Warna RGB</h2>
+                    <p>
+                        RGB merupakan model warna aditif yang menggunakan tiga komponen: <strong>Red (merah)</strong>, <strong>Green (hijau)</strong>, dan <strong>Blue (biru)</strong>. Kombinasi nilai ketiganya menghasilkan berbagai warna pada layar digital.
+                    </p>
+                    <ul>
+                        <li>Pada sistem 8-bit per kanal, nilai \(R\), \(G\), dan \(B\) berada pada rentang \(0–255\).</li>
+                        <li>Kombinasi \((0, 0, 0)\) merepresentasikan hitam, sedangkan \((255, 255, 255)\) merepresentasikan putih.</li>
+                        <li>Warna sekunder terbentuk dari campuran dua kanal utama, misalnya kuning dari \(R + G\) dan cyan dari \(G + B\).</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Model Warna YCbCr</h2>
+                    <p>
+                        YCbCr memisahkan komponen <strong>luminans (Y)</strong> dan <strong>krominans (Cb serta Cr)</strong>. Pemisahan ini bermanfaat dalam pengolahan dan kompresi citra/video.
+                    </p>
+                    <ul>
+                        <li><strong>Komponen Y:</strong> Mewakili tingkat kecerahan atau intensitas cahaya utama.</li>
+                        <li><strong>Komponen Cb &amp; Cr:</strong> Mewakili selisih krominans biru dan merah terhadap luminans.</li>
+                        <li>Karena mata manusia lebih peka terhadap detail kecerahan daripada perubahan warna halus, komponen krominans sering di-<em>subsample</em> (misalnya 4:2:0) untuk menghemat ukuran data.</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Model Warna HSV &amp; Konversi Grayscale</h2>
+                    <p>
+                        Selain RGB dan YCbCr, model <strong>HSV</strong> memisahkan <em>Hue</em> (jenis warna \(0^\circ–360^\circ\)), <em>Saturation</em> (kepekatan warna), dan <em>Value</em> (tingkat terang), sehingga memudahkan analisis warna saat intensitas cahaya berubah.
+                    </p>
+                    <ul>
+                        <li><strong>Konversi Grayscale Berbobot Luminans:</strong> \(I = 0{,}299R + 0{,}587G + 0{,}114B\) menyesuaikan sensitivitas mata manusia terhadap cahaya hijau.</li>
+                        <li><strong>Metode Rata-rata:</strong> \(I = \frac{R + G + B}{3}\) membagi rata ketiga kanal warna.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PANEL 3: HISTOGRAM, CLAHE & KONTRAS -->
+            <section id="panel-peningkatan" class="materi-panel">
+                <article class="content-card">
+                    <h2>Histogram Citra &amp; Penyesuaian Kontras</h2>
+                    <p>
+                        Histogram citra adalah grafik distribusi frekuensi kemunculan setiap tingkat intensitas piksel dalam suatu gambar.
+                    </p>
+                    <ul>
+                        <li><strong>Citra Gelap:</strong> Mayoritas nilai piksel menumpuk di sisi kiri (nilai rendah mendekati \(0\)).</li>
+                        <li><strong>Citra Terang (Overexposed):</strong> Mayoritas nilai piksel menumpuk di sisi kanan (nilai tinggi mendekati \(255\)).</li>
+                        <li><strong>Kontras Rendah:</strong> Nilai piksel berkumpul di rentang sempit sehingga objek tampak pudar atau kurang tegas.</li>
+                        <li><strong>Brightness &amp; Contrast:</strong> Menggeser nilai intensitas untuk mengatur terang/gelap serta meregangkan rentang nilai untuk memperjelas kontras.</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Histogram Equalization &amp; CLAHE</h2>
+                    <p>
+                        <strong>Histogram Equalization</strong> menyebarkan intensitas piksel agar distribusi lebih merata dan kontras meningkat secara global.
+                    </p>
+                    <ul>
+                        <li><strong>CLAHE (Contrast Limited Adaptive Histogram Equalization):</strong> Membagi citra menjadi blok kecil (<em>tile</em>) lalu melakukan ekualisasi lokal dengan batas kemiringan (<em>clip limit</em>).</li>
+                        <li>Pembatasan ini mencegah <em>noise</em> pada area seragam (seperti langit atau kabut) ikut diperkuat secara berlebihan.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PANEL 4: KONVOLUSI, TEPI & SEGMENTASI -->
+            <section id="panel-segmentasi" class="materi-panel">
+                <article class="content-card">
+                    <h2>Konvolusi, Smoothing &amp; Deteksi Tepi</h2>
+                    <p>
+                        Operasi spasial menggunakan matriks kecil bernama <em>kernel</em> atau <em>filter</em> yang digeser di atas piksel citra untuk menghitung nilai baru berdasarkan ketetanggaan piksel.
+                    </p>
+                    <ul>
+                        <li><strong>Smoothing / Blur (Mean &amp; Gaussian):</strong> Meredam fluktuasi intensitas mendadak atau derau halus pada citra.</li>
+                        <li><strong>Deteksi Tepi (Sobel, Prewitt, Canny):</strong> Mendeteksi gradien atau perubahan intensitas tajam yang menandakan batas objek atau garis kontur.</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Thresholding &amp; Segmentasi Citra</h2>
+                    <p>
+                        Segmentasi citra bertujuan membagi citra menjadi beberapa wilayah atau objek yang bermakna sesuai kebutuhan analisis.
+                    </p>
+                    <ul>
+                        <li><strong>Global Thresholding:</strong> Membandingkan intensitas piksel dengan satu nilai ambang \(T\); piksel di atas \(T\) diberi nilai \(255\) (putih) dan di bawahnya \(0\) (hitam).</li>
+                        <li><strong>Adaptive Thresholding:</strong> Menentukan nilai ambang lokal per bagian citra ketika pencahayaan tidak merata.</li>
+                        <li><strong>Morfologi Dasar (Erosi &amp; Dilasi):</strong> Membantu membersihkan titik derau kecil atau menyambungkan bagian tepi yang terputus pada citra biner.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PANEL 5: KOMPRESI & CITRA KELIMUTU -->
+            <section id="panel-kelimutu" class="materi-panel">
+                <article class="content-card">
+                    <h2>Format File &amp; Kompresi Citra</h2>
+                    <p>
+                        Pemilihan format citra memengaruhi kualitas visual, transparansi, dan ukuran berkas saat disimpan atau dikirim melalui jaringan.
+                    </p>
+                    <ul>
+                        <li><strong>Lossless (seperti PNG):</strong> Mempertahankan seluruh informasi piksel asli tanpa kehilangan data dan mendukung kanal transparansi (<em>alpha</em>).</li>
+                        <li><strong>Lossy (seperti JPEG):</strong> Mengurangi ukuran berkas secara signifikan dengan membuang detail frekuensi tinggi yang kurang terlihat mata, namun dapat memunculkan artefak blok jika kompresi terlalu tinggi.</li>
+                    </ul>
+                </article>
+
+                <article class="content-card">
+                    <h2>Penerapan Pengolahan Citra pada Danau Kelimutu</h2>
+                    <p>
+                        Kawasan Danau Kelimutu memiliki tiga danau kawah (<strong>Tiwu Ata Mbupu</strong>, <strong>Tiwu Ata Polo</strong>, dan <strong>Tiwu Nuwa Muri Koo Fai</strong>) dengan karakteristik warna dan kondisi lingkungan pegunungan yang dinamis.
+                    </p>
+                    <ul>
+                        <li><strong>Analisis Warna &amp; Kanal:</strong> Perbandingan komposisi warna membantu membedakan rona air kawah serta vegetasi dan batuan di sekitarnya.</li>
+                        <li><strong>Penanganan Kabut &amp; Kontras:</strong> Kabut pegunungan dapat menurunkan kontras citra, sehingga teknik peningkatan kontras membantu memperjelas batas badan air dan dinding kawah.</li>
+                        <li><strong>Dokumentasi Terstruktur:</strong> Pengarsipan citra secara konsisten memudahkan perbandingan visual antarwaktu.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- PANEL 6: TAMPILKAN SEMUA MATERI -->
+            <section id="panel-semua" class="materi-panel" id="all-topics-container"></section>
+
+            <!-- PANEL 7: DOKUMEN UNTUK DIUNDUH -->
+            <section id="panel-unduhan" class="materi-panel">
+                <article class="content-card">
+                    <h2>Dokumen untuk diunduh</h2>
+                    <p>Letakkan dokumen Word atau PDF di folder
+                        <b>docs</b>, lalu ubah tautan di bawah sesuai nama file yang digunakan.
+                    </p>
+                    <div class="download-list">
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/Bab_1.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/Bab_1.pdf" target="_blank">Lihat Materi BAB 1 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/Bab_2.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/Bab_2.pdf" target="_blank">Lihat Materi BAB 2 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/Bab_3.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/Bab_3.pdf" target="_blank">Lihat Materi BAB 3 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/Bab_4.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/Bab_4.pdf" target="_blank">Lihat Materi BAB 4 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 5.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 5.pdf" target="_blank">Lihat Materi BAB 5 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 6.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 6.pdf" target="_blank">Lihat Materi BAB 6 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 7.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 7.pdf" target="_blank">Lihat Materi BAB 7 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 8.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 8.pdf" target="_blank">Lihat Materi BAB 8 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 9.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 9.pdf" target="_blank">Lihat Materi BAB 9 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 10.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 10.pdf" target="_blank">Lihat Materi BAB 10 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 11.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 11.pdf" target="_blank">Lihat Materi BAB 11 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 12.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 12.pdf" target="_blank">Lihat Materi BAB 12 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 13.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 13.pdf" target="_blank">Lihat Materi BAB 13 (PDF)</a>
+                        </div>
+                        <div class="download-row">
+                            <a class="button button-primary" href="../docs/BAB 14.docx" download>↓ Unduh Materi (DOCX)</a>
+                            <a class="button button-outline" href="../docs/BAB 14.pdf" target="_blank">Lihat Materi BAB 14 (PDF)</a>
+                        </div>
+                    </div>
+                    <div class="notice">Tautan unduhan akan aktif setelah file DOCX/PDF tersedia di folder docs.</div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <span>© 2026 Kelompok 2</span>
+        <span>Katalog Citra Digital Danau Kelimutu</span>
+    </footer>
+
+    <script>
+        const menuButton = document.querySelector('.menu-toggle');
+        const navigation = document.querySelector('.navigation');
+        if (menuButton && navigation) {
+            menuButton.addEventListener('click', () => {
+                const opened = navigation.classList.toggle('open');
+                menuButton.setAttribute('aria-expanded', String(opened));
+            });
+        }
+    </script>
+
+    <script>
+        (function populateAllTopics() {
+            const target = document.getElementById('panel-semua');
+            if (!target) return;
+            const sourceIds = ['panel-dasar', 'panel-warna', 'panel-peningkatan', 'panel-segmentasi', 'panel-kelimutu'];
+            const combinedHtml = sourceIds
+                .map((id) => {
+                    const el = document.getElementById(id);
+                    return el ? el.innerHTML : '';
+                })
+                .join('');
+            target.innerHTML = combinedHtml;
+        })();
+
+        function openMateriPanel(panelId, btnEl) {
+            document.querySelectorAll('.materi-panel').forEach((panel) => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.sidebar-item').forEach((item) => {
+                item.classList.remove('active');
+            });
+
+            const activePanel = document.getElementById(panelId);
+            if (activePanel) activePanel.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
+        }
+    </script>
+</body>
+</html>

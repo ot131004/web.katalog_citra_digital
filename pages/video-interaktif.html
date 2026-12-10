@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Interaktif | Kelimutu</title>
+  <style>
+    :root {
+      --primary: #087f83;
+      --primary-dark: #075f63;
+      --ink: #183238;
+      --muted: #64777b;
+      --surface: #ffffff;
+      --background: #f3f8f7;
+      --line: #dce9e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 15px 6%; background: #fff;
+      box-shadow: 0 3px 18px #1234; position: sticky; top: 0; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border-radius: 12px; background: var(--primary); color: #fff; font-size: 21px;
+    }
+    .brand-sub { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .navigation { display: flex; flex-wrap: wrap; gap: 20px; }
+    .navigation a { color: #40575b; font-size: 14px; }
+    .navigation a:hover, .navigation a.active { color: var(--primary); }
+    .menu-toggle { display: none; border: 0; background: var(--primary); color: white; padding: 8px 12px; border-radius: 8px; }
+    .page-hero {
+      padding: 55px 20px 45px; text-align: center; color: white;
+      background: linear-gradient(120deg, #075f63, #159b91);
+    }
+    .eyebrow { letter-spacing: 2px; font-size: 12px; font-weight: 700; opacity: .85; }
+    .page-hero h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); }
+    .page-hero p { max-width: 700px; margin: 0 auto; }
+    .content-wrap { width: min(1000px, 92%); margin: 35px auto 60px; }
+    .content-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 25px; margin: 22px 0; box-shadow: 0 8px 28px #173b3b0b;
+    }
+    .content-card h2 { margin-top: 0; }
+    .video-container { max-width: 900px; margin: auto; }
+    video { display: block; width: 100%; border-radius: 14px; background: #101819; }
+    .video-help { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+    .quiz-popup {
+      display: none; margin-top: 18px; padding: 24px;
+      border: 2px solid var(--primary); border-radius: 15px; background: #f4fbfa;
+    }
+    .quiz-popup.show { display: block; }
+    .quiz-popup h3 { margin: 0 0 8px; color: var(--primary-dark); }
+    #pilihan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .quiz-option, .continue-button {
+      border: 0; border-radius: 9px; padding: 12px 15px; cursor: pointer;
+      font-size: 15px; background: var(--primary); color: white;
+    }
+    .quiz-option { text-align: left; background: white; color: var(--ink); border: 1px solid var(--line); }
+    .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: #e8f6f4; }
+    .quiz-option:disabled { cursor: default; opacity: .75; }
+    .continue-button { background: var(--primary-dark); margin-top: 10px; }
+    .continue-button:disabled { background: #aab8b8; cursor: not-allowed; }
+    #feedback { min-height: 25px; font-weight: 700; }
+    .site-footer { padding: 22px 6%; background: #173b3b; color: #e9f4f2; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+    @media (max-width: 720px) {
+      .site-header { flex-wrap: wrap; }
+      .menu-toggle { display: block; }
+      .navigation { display: none; width: 100%; flex-direction: column; gap: 12px; padding: 10px 0; }
+      .navigation.open { display: flex; }
+      #pilihan { grid-template-columns: 1fr; }
+      .content-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">K</span>
+      <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="navigation">
+      <a href="../index.html">Beranda</a>
+      <a href="katalog.html">Katalog Citra</a>
+      <a href="pengolahan.html">Pengolahan Citra</a>
+      <a href="materi.html">Materi</a>
+      <a href="asisten.html">Asisten</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <p class="eyebrow">MEDIA PEMBELAJARAN · KELOMPOK 2</p>
+    <h1>Video Interaktif Kelimutu</h1>
+    <p>Tonton video pembelajaran dan jawab kuis pada titik-titik tertentu sebelum video dapat dilanjutkan.</p>
+  </section>
+
+  <main class="content-wrap">
+    <section class="content-card video-container">
+      <h2>Video Pengenalan Danau Kelimutu</h2>
+      <video id="videoKelimutu" controls preload="metadata">
+        <!-- Simpan video di folder assets dan samakan nama file dengan alamat di bawah ini. -->
+        <source src="../assets/video1.mp4" type="video/mp4">
+        Browser Anda tidak mendukung pemutar video.
+      </video>
+      <p class="video-help">
+        Video akan berhenti otomatis pada waktu tertentu untuk manjawab quiz.
+      </p>
+
+      <div id="quizPopup" class="quiz-popup" role="region" aria-live="polite">
+        <h3 id="judulKuis">Kuis Interaktif</h3>
+        <p id="pertanyaan"></p>
+        <div id="pilihan"></div>
+        <p id="feedback"></p>
+        <button id="lanjutVideo" class="continue-button" disabled>Lanjutkan Video</button>
+      </div>
+      <p id="statusVideo" class="video-help" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Kelompok 2</span>
+    <span>Katalog Citra Digital Danau Kelimutu</span>
+  </footer>
+
+  <script>
+    // Menu navigasi untuk tampilan HP.
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.navigation');
+    menuButton.addEventListener('click', () => {
+      const opened = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(opened));
+    });
+
+    const video = document.getElementById('videoKelimutu');
+    const popup = document.getElementById('quizPopup');
+    const pertanyaan = document.getElementById('pertanyaan');
+    const pilihan = document.getElementById('pilihan');
+    const feedback = document.getElementById('feedback');
+    const lanjut = document.getElementById('lanjutVideo');
+    const statusVideo = document.getElementById('statusVideo');
+
+    // Waktu dalam detik: 2:11 (131), 4:43 (283), 6:37 (397), 8:20 (500)
+    const daftarKuis = [
+      {
+        waktu: 131,
+        soal: 'Dalam citra digital permukaan air kawah Danau Kelimutu, apa yang ditunjukkan oleh nilai pada masing-masing kanal model warna RGB (R, G, B)?',
+        opsi: [
+          'Koordinat ketinggian dan kemiringan lereng kawah',
+          'Tingkat intensitas warna merah, hijau, dan biru pada setiap piksel',
+          'Jumlah total piksel dan resolusi layar perangkat',
+          'Jarak antar-danau dalam satuan meter'
+        ],
+        benar: 1
+      },
+      {
+        waktu: 283,
+        soal: 'Ketika kandungan mineral dan aktivitas vulkanik mengubah warna air kawah Danau Kelimutu, bagaimana dampak perubahan tersebut pada citra digitalnya?',
+        opsi: [
+          'Piksel berubah menjadi elemen vektor garis lurus',
+          'Nilai intensitas warna piksel dan pola distribusi pada histogram ikut bergeser',
+          'Resolusi spasial citra otomatis meningkat dua kali lipat',
+          'Warna citra menjadi tetap karena dikunci oleh format file'
+        ],
+        benar: 1
+      },
+      {
+        waktu: 397,
+        soal: 'Manakah contoh penerapan grafik yang paling tepat dalam analisis data Danau Kelimutu?',
+        opsi: [
+          'Mengukur tingkat kebisingan angin di puncak Kelimutu',
+          'Membandingkan rata-rata nilai kanal warna antar-kawah atau memetakan tren perubahan warna dari waktu ke waktu',
+          'Mengubah format file video menjadi audio MP3',
+          'Menghapus metadata kamera pada foto'
+        ],
+        benar: 1
+      },
+      {
+        waktu: 500,
+        soal: 'Mengapa teknik pengolahan citra dasar seperti pengaturan kontras, cropping area kawah, dan analisis histogram berguna saat mempelajari citra Danau Kelimutu?',
+        opsi: [
+          'Untuk mengganti lokasi geografis danau di peta digital',
+          'Untuk memperjelas perbedaan visual yang halus pada permukaan air dan mengaitkannya dengan data numerik',
+          'Untuk menghilangkan seluruh piksel pada citra agar ukurannya nol byte',
+          'Untuk menggantikan kebutuhan pengamatan lapangan secara permanen'
+        ],
+        benar: 1
+      }
+    ];
+
+    let indeksKuis = 0;
+    let kuisSedangAktif = false;
+    let jawabanSudahDipilih = false;
+
+    function tampilkanKuis(kuis) {
+      kuisSedangAktif = true;
+      jawabanSudahDipilih = false;
+      video.pause();
+      popup.classList.add('show');
+      pertanyaan.textContent = kuis.soal;
+      pilihan.replaceChildren();
+      feedback.textContent = 'Pilih satu jawaban untuk membuka tombol lanjutkan.';
+      feedback.style.color = '';
+      lanjut.disabled = true;
+      statusVideo.textContent = 'Video dijeda untuk kuis pada detik ' + kuis.waktu + '.';
+
+      kuis.opsi.forEach((teksOpsi, index) => {
+        const tombol = document.createElement('button');
+        tombol.type = 'button';
+        tombol.className = 'quiz-option';
+        tombol.textContent = teksOpsi;
+        tombol.addEventListener('click', () => {
+          if (jawabanSudahDipilih) return;
+          jawabanSudahDipilih = true;
+
+          if (index === kuis.benar) {
+            feedback.textContent = 'Benar! Jawaban Anda tepat.';
+            feedback.style.color = '#087f45';
+          } else {
+            feedback.textContent = 'Belum tepat. Jawaban yang benar: ' + kuis.opsi[kuis.benar] + '.';
+            feedback.style.color = '#b42318';
+          }
+
+          Array.from(pilihan.children).forEach((button, i) => {
+            button.disabled = true;
+            if (i === kuis.benar) button.style.borderColor = '#087f45';
+          });
+          lanjut.disabled = false;
+        });
+        pilihan.appendChild(tombol);
+      });
+    }
+
+    function hentikanPadaKuisBerikutnya() {
+      if (indeksKuis >= daftarKuis.length || kuisSedangAktif) return;
+      const kuis = daftarKuis[indeksKuis];
+      if (video.currentTime >= kuis.waktu) {
+        // Kunci posisi tepat pada titik kuis.
+        video.pause();
+        video.currentTime = kuis.waktu;
+        tampilkanKuis(kuis);
+      }
+    }
+
+    video.addEventListener('timeupdate', hentikanPadaKuisBerikutnya);
+
+    // Mencegah pengguna melewati titik kuis dengan menggeser timeline.
+    video.addEventListener('seeking', () => {
+      if (kuisSedangAktif || indeksKuis >= daftarKuis.length) return;
+      const kuisBerikutnya = daftarKuis[indeksKuis];
+      if (video.currentTime > kuisBerikutnya.waktu) {
+        video.currentTime = kuisBerikutnya.waktu;
+        tampilkanKuis(kuisBerikutnya);
+      }
+    });
+
+    lanjut.addEventListener('click', () => {
+      if (!jawabanSudahDipilih) return;
+      popup.classList.remove('show');
+      kuisSedangAktif = false;
+      indeksKuis++;
+      statusVideo.textContent = 'Kuis selesai. Video dilanjutkan.';
+      if (indeksKuis >= daftarKuis.length) {
+        statusVideo.textContent = 'Semua kuis telah selesai. Silakan lanjutkan menonton video.';
+      }
+      video.play().catch(() => {
+        statusVideo.textContent = 'Tekan tombol Play pada video untuk melanjutkan.';
+      });
+    });
+
+    video.addEventListener('error', () => {
+      statusVideo.textContent = 'Video tidak ditemukan. Periksa nama file dan lokasinya: assets/vidio1.mp4.';
+    });
+    video.addEventListener('loadedmetadata', () => {
+      statusVideo.textContent = 'Video berhasil dimuat. Durasi: ' + Math.floor(video.duration) + ' detik.';
+      const titikTidakTercapai = daftarKuis.filter(item => item.waktu >= video.duration);
+      if (titikTidakTercapai.length) {
+        statusVideo.textContent += ' Perhatian: durasi video lebih pendek dari salah satu titik kuis.';
+      }
+    });
+  </script>
+</body>
+</html>

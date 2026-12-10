@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Katalog Citra & Dasbor Edukasi | Kelimutu</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root {
+            --primary-teal: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --bg-soft: #f1f5f9;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* LAYOUT UTAMA: SIDEBAR KIRI + KONTEN KANAN */
+        .app-shell {
+            display: flex;
+            min-height: calc(100vh - 130px);
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 22px;
+            align-items: flex-start;
+        }
+
+        /* SIDEBAR KIRI */
+        .left-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-profile {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-profile-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-profile-name {
+            font-weight: 700;
+            font-size: 1rem;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-profile-nim {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin: 0 0 10px 6px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sidebar-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 11px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.18s ease;
+        }
+
+        .sidebar-btn:hover {
+            background: #f8fafc;
+            border-color: var(--border-color);
+        }
+
+        .sidebar-btn.active {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: #99f6e4;
+        }
+
+        .sidebar-btn-text {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            line-height: 1.35;
+        }
+
+        .sidebar-badge {
+            font-size: 0.72rem;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .sidebar-btn.active .sidebar-badge {
+            background: var(--primary-teal);
+            color: #ffffff;
+        }
+
+        .sidebar-footer-info {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* KONTEN UTAMA DI SEBELAH KANAN */
+        .main-panel {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER SECTION DI DALAM PANEL */
+        .panel-header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .panel-header h1, .panel-header h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+        }
+
+        .panel-header p {
+            margin: 4px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .badge-pill {
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* METRIK DASBOR */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .stat-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 6px 0 4px;
+        }
+
+        .stat-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .dashboard-panels {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-panels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .app-shell {
+                flex-direction: column;
+                padding: 14px;
+            }
+            .left-sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+
+        .panel-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .panel-box h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+        }
+
+        /* FORM IDENTITAS PEMBACA */
+        .identity-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 540px) {
+            .identity-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            background: #ffffff;
+        }
+
+        .btn-row {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary-teal);
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .save-toast {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            display: none;
+        }
+
+        /* FILTER KATALOG */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-teal);
+            color: #ffffff;
+            border-color: var(--primary-teal);
+        }
+
+        /* KATALOG CARDS */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+        }
+
+        .image-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .katalog-image {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            background: #cbd5e1;
+        }
+
+        .image-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .image-card-body h3 {
+            margin: 0 0 8px;
+            font-size: 1.12rem;
+            color: var(--primary-dark);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .mini-tag {
+            font-size: 0.74rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .small-button {
+            margin-top: auto;
+            background: var(--primary-teal);
+            color: #ffffff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+            font-size: 0.86rem;
+        }
+
+        .small-button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* DETAIL CITRA BOX */
+        .detail-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary-teal);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .spec-table th,
+        .spec-table td {
+            border: 1px solid var(--border-color);
+            padding: 9px 12px;
+            text-align: left;
+        }
+
+        .spec-table th {
+            background: #f1f5f9;
+            width: 30%;
+            color: var(--primary-dark);
+        }
+
+        /* MODUL MATERI MENDALAM */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .materi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .materi-card.completed {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .materi-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+        }
+
+        .materi-card p, .materi-card li {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .materi-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-toggle-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .read-toggle-btn.done {
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        /* KUIS SECTION */
+        .quiz-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .quiz-question-block {
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            background: #f8fafc;
+        }
+
+        .quiz-question-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+            color: var(--text-main);
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 6px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-teal);
+        }
+
+        .quiz-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            display: none;
+        }
+
+        .quiz-result-banner {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            display: none;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.86rem;
+        }
+
+        .history-table th, .history-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .history-table th {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark">K</span>
+            <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+        </a>
+        <button class="menu-toggle" aria-label="Buka navigasi">☰</button>
+        <nav class="navigation">
+            <a href="../index.html">Beranda</a>
+            <a class="active" href="katalog.html">Katalog Citra</a>
+            <a href="pengolahan.html">Pengolahan Citra</a>
+            <a href="materi.html">Materi</a>
+            <a href="asisten.html">Asisten</a>
+        </nav>
+    </header>
+
+    <div class="app-shell">
+        <!-- SIDEBAR NAVIGASI DI SEBELAH KIRI -->
+        <aside class="left-sidebar">
+            <div class="sidebar-profile">
+                <span class="sidebar-profile-label">Identitas Pembaca</span>
+                <span class="sidebar-profile-name" id="sidebar-user-name">Mode Tamu</span>
+                <span class="sidebar-profile-nim" id="sidebar-user-nim">Silakan isi identitas di Dasbor</span>
+            </div>
+
+            <p class="sidebar-menu-title">Navigasi Halaman</p>
+            <nav class="sidebar-nav" role="tablist">
+                <button type="button" class="sidebar-btn active" data-target="tab-dasbor" onclick="switchTab('tab-dasbor', this)">
+                    <span class="sidebar-btn-text">📊 Dasbor Aktivitas &amp; Progres Belajar</span>
+                </button>
+
+                <button type="button" class="sidebar-btn" data-target="tab-katalog" onclick="switchTab('tab-katalog', this)">
+                    <span class="sidebar-btn-text">🖼️ Katalog Citra Tiga Danau Kelimutu</span>
+                    <span class="sidebar-badge">3</span>
+                </button>
+
+                <button type="button" class="sidebar-btn" data-target="tab-materi" onclick="switchTab('tab-materi', this)">
+                    <span class="sidebar-btn-text">📚 Materi Pembelajaran Mendalam (Geokimia &amp; Citra Digital)</span>
+                    <span class="sidebar-badge" id="sidebar-materi-badge">0/4</span>
+                </button>
+
+                <button type="button" class="sidebar-btn" data-target="tab-kuis" onclick="switchTab('tab-kuis', this)">
+                    <span class="sidebar-btn-text">✍️ Kuis Uji Kemampuan</span>
+                    <span class="sidebar-badge" id="sidebar-quiz-badge">-</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer-info">
+                <strong>Penyimpanan Lokal Aktif</strong><br>
+                Identitas, progres bacaan materi, dan skor kuis otomatis tersimpan di browser Anda.
+            </div>
+        </aside>
+
+        <!-- AREA KONTEN UTAMA DI SEBELAH KANAN -->
+        <main class="main-panel">
+            <!-- ========================================================= -->
+            <!-- PANEL 1: DASBOR AKTIVITAS & PROGRES BELAJAR               -->
+            <!-- ========================================================= -->
+            <section id="tab-dasbor" class="tab-section active">
+                <div class="panel-header">
+                    <div>
+                        <h1>Dasbor Aktivitas &amp; Progres Belajar</h1>
+                        <p>Pantau ringkasan pembelajaran, kelola identitas pembaca, dan lihat analisis spektral citra Kelimutu.</p>
+                    </div>
+                    <span class="badge-pill" id="dashboard-user-badge">Mode Tamu</span>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Koleksi Citra Kawah</span>
+                        <span class="stat-value">3 Danau</span>
+                        <span class="stat-sub">Total luas ± 14 Hektar</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Progres Materi Dibaca</span>
+                        <span class="stat-value" id="stat-materi">0 / 4</span>
+                        <span class="stat-sub" id="stat-materi-pct">0% modul selesai</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Skor Kuis Terbaik</span>
+                        <span class="stat-value" id="stat-best-score">-</span>
+                        <span class="stat-sub" id="stat-attempts">Belum ada percobaan kuis</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Status Penyimpanan</span>
+                        <span class="stat-value" style="font-size: 1.3rem; color: #0f766e;">Tersimpan</span>
+                        <span class="stat-sub" id="stat-last-updated">Otomatis di perangkat ini</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-panels">
+                    <!-- Form Identitas Pembaca -->
+                    <div class="panel-box">
+                        <h3>Identitas Pembaca &amp; Manajemen Data</h3>
+                        <form id="reader-form" class="identity-form">
+                            <div class="form-group">
+                                <label for="reader-name">Nama Lengkap *</label>
+                                <input type="text" id="reader-name" placeholder="Contoh: Maria Yosefina" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reader-nim">NIM / Nomor Induk *</label>
+                                <input type="text" id="reader-nim" placeholder="Contoh: 23110045" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reader-group">Kelompok / Kelas</label>
+                                <input type="text" id="reader-group" placeholder="Contoh: Kelompok 2 / SI-A">
+                            </div>
+                            <div class="form-group">
+                                <label for="reader-institution">Program Studi / Instansi</label>
+                                <input type="text" id="reader-institution" placeholder="Contoh: Sistem Informasi">
+                            </div>
+                            <div class="btn-row">
+                                <button type="submit" class="btn-primary">Simpan Identitas</button>
+                                <button type="button" class="btn-secondary" id="btn-export-json">Unduh Rekap (.JSON)</button>
+                                <button type="button" class="btn-danger" id="btn-reset-data">Reset Data</button>
+                            </div>
+                        </form>
+                        <div id="identity-toast" class="save-toast"></div>
+                    </div>
+
+                    <!-- Grafik Profil Spektral RGB -->
+                    <div class="panel-box">
+                        <h3>Profil Spektral RGB Rata-Rata Citra</h3>
+                        <canvas id="spectralChart" width="440" height="210" style="width:100%; max-height:210px;"></canvas>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 8px 0 0;">
+                            Perbandingan intensitas kanal Merah (R), Hijau (G), dan Biru (B) pada warna dominan masing-masing danau kawah.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PANEL 2: KATALOG CITRA TIGA DANAU KELIMUTU                -->
+            <!-- ========================================================= -->
+            <section id="tab-katalog" class="tab-section">
+                <div class="panel-header">
+                    <div>
+                        <h2>Katalog Citra Tiga Danau Kelimutu</h2>
+                        <p>Pilih salah satu koleksi danau kawah untuk membaca narasi budaya, legenda Suku Lio, dan spesifikasi citra digital.</p>
+                    </div>
+                    <span class="badge-pill">Galeri Digital Kelompok 2</span>
+                </div>
+
+                <div class="filter-bar">
+                    <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-muted);">Filter Lokasi:</span>
+                    <button class="filter-btn active" onclick="filterCatalog('all', this)">Semua Citra (3)</button>
+                    <button class="filter-btn" onclick="filterCatalog('barat', this)">Sisi Barat (Terpisah)</button>
+                    <button class="filter-btn" onclick="filterCatalog('timur', this)">Sisi Timur (Berdampingan)</button>
+                </div>
+
+                <div class="image-grid" id="catalog-grid">
+                    <!-- Kartu 1: Tiwu Ata Mbupu -->
+                    <article class="image-card" data-category="barat">
+                        <img src="../image/tiwu ata mbupu.jpeg" alt="Tiwu Ata Mbupu" class="katalog-image" loading="lazy">
+                        <div class="image-card-body">
+                            <div class="tag-row">
+                                <span class="mini-tag">Sisi Barat</span>
+                                <span class="mini-tag">Biru / Putih</span>
+                                <span class="mini-tag">± 4,5 Ha</span>
+                            </div>
+                            <h3>Tiwu Ata Mbupu</h3>
+                            <p>Danau Jiwa Orang Tua yang terletak paling barat dan terpisah sendiri dengan permukaan air yang relatif tenang.</p>
+                            <button class="small-button" onclick="showDetail('mbupu')">Lihat detail &amp; spesifikasi</button>
+                        </div>
+                    </article>
+
+                    <!-- Kartu 2: Tiwu Ata Polo -->
+                    <article class="image-card" data-category="timur">
+                        <img src="../image/tiwu ata polo.jpeg" alt="Tiwu Ata Polo" class="katalog-image" loading="lazy">
+                        <div class="image-card-body">
+                            <div class="tag-row">
+                                <span class="mini-tag">Sisi Timur</span>
+                                <span class="mini-tag">Merah / Cokelat</span>
+                                <span class="mini-tag">± 4,0 Ha</span>
+                            </div>
+                            <h3>Tiwu Ata Polo</h3>
+                            <p>Danau kawah di sisi timur yang berdampingan dengan Tiwu Nuwa Muri Koo Fai dan paling sering berubah warna secara ekstrem.</p>
+                            <button class="small-button" onclick="showDetail('polo')">Lihat detail &amp; spesifikasi</button>
+                        </div>
+                    </article>
+
+                    <!-- Kartu 3: Tiwu Nuwa Muri Koo Fai -->
+                    <article class="image-card" data-category="timur">
+                        <img src="../image/tiwu nuwu muri koo fai.jpeg" alt="Tiwu Nuwa Muri Koo Fai" class="katalog-image" loading="lazy">
+                        <div class="image-card-body">
+                            <div class="tag-row">
+                                <span class="mini-tag">Sisi Timur</span>
+                                <span class="mini-tag">Hijau Toska</span>
+                                <span class="mini-tag">± 5,5 Ha</span>
+                            </div>
+                            <h3>Tiwu Nuwa Muri Koo Fai</h3>
+                            <p>Danau Muda-Mudi dengan luas permukaan terbesar di puncak Kelimutu yang dikenal dengan warna hijau toska cerah.</p>
+                            <button class="small-button" onclick="showDetail('nuwamuri')">Lihat detail &amp; spesifikasi</button>
+                        </div>
+                    </article>
+                </div>
+
+                <section id="detail-info" class="detail-box">
+                    <h3 style="margin-top:0; color:var(--primary-dark);">Detail &amp; Spesifikasi Citra</h3>
+                    <p style="margin-bottom:0;">Klik tombol <strong>“Lihat detail &amp; spesifikasi”</strong> pada salah satu kartu danau di atas untuk menampilkan kisah legenda lengkap dan parameter teknis citra digitalnya.</p>
+                </section>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PANEL 3: MATERI PEMBELAJARAN MENDALAM                     -->
+            <!-- ========================================================= -->
+            <section id="tab-materi" class="tab-section">
+                <div class="panel-header">
+                    <div>
+                        <h2>Materi Pembelajaran Mendalam (Geokimia &amp; Citra Digital)</h2>
+                        <p>Pelajari landasan ilmiah perubahan warna danau kawah serta metode pengolahan citra digital untuk pemantauannya.</p>
+                    </div>
+                    <span class="badge-pill">4 Modul Lengkap</span>
+                </div>
+
+                <div class="materi-grid" id="materi-grid">
+                    <!-- Modul 1 -->
+                    <article class="materi-card" data-module-id="mod1">
+                        <div>
+                            <span class="mini-tag" style="margin-bottom:8px; display:inline-block;">Modul 01 • Geologi &amp; Kimia</span>
+                            <h3>Mekanisme Geokimia Perubahan Warna Danau</h3>
+                            <p>Perubahan warna pada ketiga danau Kelimutu merupakan hasil interaksi aktivitas hidrotermal dan reaksi oksidasi-reduksi mineral di dasar kawah:</p>
+                            <ul style="padding-left:18px; margin:8px 0;">
+                                <li><strong>Emisi Gas Vulkanik:</strong> Fumarol bawah air melepaskan gas belerang dioksida (SO₂), hidrogen sulfida (H₂S), dan asam klorida (HCl).</li>
+                                <li><strong>Oksidasi Ion Logam:</strong> Ion besi terlarut (Fe²⁺ teroksidasi menjadi Fe³⁺) memicu pergeseran warna dari hijau menjadi merah kecokelatan hingga hitam.</li>
+                                <li><strong>Hamburan Cahaya Koloid:</strong> Partikel silika dan belerang koloidal memantulkan spektrum gelombang pendek sehingga tampak biru atau hijau toska.</li>
+                            </ul>
+                        </div>
+                        <div class="materi-footer">
+                            <span class="stat-sub">Estimasi baca: 3 menit</span>
+                            <button class="read-toggle-btn" onclick="toggleModuleRead('mod1')">Tandai Selesai</button>
+                        </div>
+                    </article>
+
+                    <!-- Modul 2 -->
+                    <article class="materi-card" data-module-id="mod2">
+                        <div>
+                            <span class="mini-tag" style="margin-bottom:8px; display:inline-block;">Modul 02 • Ruang Warna Citra</span>
+                            <h3>Analisis Spektral RGB &amp; HSV pada Citra Kawah</h3>
+                            <p>Pemantauan warna danau secara digital memerlukan pemilihan ruang warna (*color space*) yang tepat agar akurat:</p>
+                            <ul style="padding-left:18px; margin:8px 0;">
+                                <li><strong>Model RGB:</strong> Tiwu Nuwa Muri Koo Fai memiliki intensitas tinggi pada kanal <em>Green</em> (190–225) dan <em>Blue</em> (180–215), sedangkan Tiwu Ata Polo saat fase oksidasi didominasi kanal <em>Red</em>.</li>
+                                <li><strong>Model HSV (Hue, Saturation, Value):</strong> Lebih tangguh menghadapi perubahan pencahayaan karena komponen jenis warna (<em>Hue</em>) dipisahkan dari kecerahan (<em>Value</em>).</li>
+                                <li><strong>Indeks Air (NDWI):</strong> Memanfaatkan reflektansi gelombang hijau dan inframerah dekat untuk memisahkan badan air dari tebing kaldera.</li>
+                            </ul>
+                        </div>
+                        <div class="materi-footer">
+                            <span class="stat-sub">Estimasi baca: 4 menit</span>
+                            <button class="read-toggle-btn" onclick="toggleModuleRead('mod2')">Tandai Selesai</button>
+                        </div>
+                    </article>
+
+                    <!-- Modul 3 -->
+                    <article class="materi-card" data-module-id="mod3">
+                        <div>
+                            <span class="mini-tag" style="margin-bottom:8px; display:inline-block;">Modul 03 • Segmentasi &amp; Restorasi</span>
+                            <h3>Segmentasi Area Kawah &amp; Penanganan Kabut</h3>
+                            <p>Pengambilan citra pada ketinggian ± 1.639 mdpl di Kelimutu sering dipengaruhi faktor atmosferik:</p>
+                            <ul style="padding-left:18px; margin:8px 0;">
+                                <li><strong>Efek Kabut Orografis (Haze):</strong> Uap air menurunkan kontras lokal dan menggeser histogram citra ke arah intensitas tinggi.</li>
+                                <li><strong>Metode CLAHE:</strong> <em>Contrast Limited Adaptive Histogram Equalization</em> efektif memperjelas batas tepi permukaan air tanpa memperkuat <em>noise</em> berlebih.</li>
+                                <li><strong>Deteksi Tepi Canny &amp; Thresholding:</strong> Digunakan untuk menghitung luas permukaan air danau secara multitemporal antara musim hujan dan kemarau.</li>
+                            </ul>
+                        </div>
+                        <div class="materi-footer">
+                            <span class="stat-sub">Estimasi baca: 4 menit</span>
+                            <button class="read-toggle-btn" onclick="toggleModuleRead('mod3')">Tandai Selesai</button>
+                        </div>
+                    </article>
+
+                    <!-- Modul 4 -->
+                    <article class="materi-card" data-module-id="mod4">
+                        <div>
+                            <span class="mini-tag" style="margin-bottom:8px; display:inline-block;">Modul 04 • Budaya &amp; Mitigasi</span>
+                            <h3>Kearifan Lokal Suku Lio &amp; Pemantauan Vulkanik</h3>
+                            <p>Masyarakat adat Suku Lio menjaga harmoni alam Kelimutu melalui tradisi turun-temurun yang selaras dengan konservasi:</p>
+                            <ul style="padding-left:18px; margin:8px 0;">
+                                <li><strong>Ritual Pati Ka Du'a Bapu Ata Mata:</strong> Upacara adat tahunan memberi sesaji kepada arwah leluhur sebagai wujud penghormatan dan doa keselamatan alam.</li>
+                                <li><strong>Sistem Peringatan Dini:</strong> Perubahan warna mendadak disertai bualan gas kuat dan bau belerang menyengat menjadi indikator peningkatan aktivitas magmatik yang dipantau PVMBG.</li>
+                                <li><strong>Katalogisasi Citra Digital:</strong> Dokumentasi citra terstruktur membantu peneliti memetakan siklus hidrotermal jangka panjang.</li>
+                            </ul>
+                        </div>
+                        <div class="materi-footer">
+                            <span class="stat-sub">Estimasi baca: 3 menit</span>
+                            <button class="read-toggle-btn" onclick="toggleModuleRead('mod4')">Tandai Selesai</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PANEL 4: KUIS UJI KEMAMPUAN PEMBACA                       -->
+            <!-- ========================================================= -->
+            <section id="tab-kuis" class="tab-section">
+                <div class="panel-header">
+                    <div>
+                        <h2>Kuis Uji Kemampuan Pembaca</h2>
+                        <p>Jawab 10 pertanyaan pilihan ganda berikut untuk mengukur pemahaman Anda. Nilai otomatis tersimpan ke dasbor.</p>
+                    </div>
+                    <span class="badge-pill">10 Soal Evaluasi</span>
+                </div>
+
+                <div class="quiz-container">
+                    <form id="quiz-form">
+                        <div id="quiz-questions-wrapper"></div>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+                            <button type="submit" class="btn-primary">Periksa Jawaban &amp; Simpan Skor</button>
+                            <button type="button" class="btn-secondary" id="btn-reset-quiz">Ulangi Kuis</button>
+                        </div>
+                    </form>
+
+                    <div id="quiz-result-banner" class="quiz-result-banner"></div>
+
+                    <div style="margin-top: 24px;">
+                        <h3 style="font-size:1.05rem; color:var(--primary-dark); margin-bottom:8px;">Riwayat Skor Tersimpan</h3>
+                        <div style="overflow-x:auto;">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Waktu</th>
+                                        <th>Nama Pembaca</th>
+                                        <th>NIM / ID</th>
+                                        <th>Skor</th>
+                                        <th>Predikat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="score-history-body">
+                                    <tr>
+                                        <td colspan="6" style="text-align:center; color:var(--text-muted);">Belum ada riwayat pengerjaan kuis.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <span>© 2026 Kelompok 2</span>
+        <span>Katalog Citra Digital &amp; Dasbor Pembelajaran Danau Kelimutu</span>
+    </footer>
+
+    <!-- SCRIPT NAVIGASI HEADER & SIDEBAR -->
+    <script>
+        const menuButton = document.querySelector('.menu-toggle');
+        const navigation = document.querySelector('.navigation');
+        if (menuButton && navigation) {
+            menuButton.addEventListener('click', () => {
+                const opened = navigation.classList.toggle('open');
+                menuButton.setAttribute('aria-expanded', String(opened));
+            });
+        }
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('.sidebar-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById(tabId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            if (tabId === 'tab-dasbor') {
+                drawSpectralChart();
+            }
+        }
+    </script>
+
+    <!-- SCRIPT DATA KATALOG, MATERI, KUIS & LOCALSTORAGE -->
+    <script>
+        const STORAGE_KEY = 'kelimutu_learning_portal_v1';
+
+        const LAKE_DETAILS = {
+            mbupu: {
+                name: 'Tiwu Ata Mbupu (Danau Jiwa Orang Tua)',
+                summary: 'Terletak paling barat dan terpisah sendiri dari dua danau lainnya. Permukaan airnya relatif tenang dengan dinding kaldera yang curam dan vegetasi pegunungan di sekitarnya.',
+                makna: 'Dipercaya oleh masyarakat Suku Lio sebagai tempat bersemayamnya arwah para orang tua atau leluhur yang semasa hidupnya berbudi luhur, bijaksana, dan menjaga adat istiadat.',
+                legenda: 'Menurut kisah rakyat Kelimutu, Ata Bupu adalah seorang petani tua berhati mulia yang melindungi dua anak yatim piatu (Ko\'ofai dan Nuwa Muri) dari ancaman Ata Polo. Demi menyelamatkan mereka, ia memilih menenggelamkan diri ke dalam bumi hingga terbentuklah danau yang tenang.',
+                specs: {
+                    lokasi: 'Sisi Barat Puncak Kelimutu (Terpisah ± 1,5 km dari kawah timur)',
+                    luas: '± 4,5 Hektar dengan kedalaman mencapai ± 67 meter',
+                    warnaDominan: 'Biru tua, biru muda, hingga putih kehijauan',
+                    spektralRGB: 'R: 68 | G: 138 | B: 185 (Dominasi gelombang pendek / biru)',
+                    faktorKimia: 'Konsentrasi gas vulkanik lebih rendah dibanding dua danau timur; partikel silika halus memantulkan cahaya biru.'
+                }
+            },
+            polo: {
+                name: 'Tiwu Ata Polo (Danau Sihir / Roh Orang Jahat)',
+                summary: 'Berada di sisi timur dan hanya dipisahkan oleh dinding batu tipis dari Tiwu Nuwa Muri Koo Fai. Danau ini memiliki aktivitas hidrotermal yang sangat dinamis sehingga warnanya paling sering berubah.',
+                makna: 'Diyakini sebagai tempat berkumpulnya roh orang-orang yang semasa hidupnya melakukan perbuatan jahat, melanggar norma adat, atau menyalahgunakan ilmu hitam.',
+                legenda: 'Dalam legenda Suku Lio, Ata Polo adalah sosok penyihir pemangsa manusia yang selalu mengincar anak-anak yatim piatu asuhan Ata Bupu. Ketika usahanya gagal dan ia tertelan ke dalam perut bumi, muncul kawah berair keruh yang warnanya kerap berubah menjadi merah darah, cokelat, hingga hitam pekat.',
+                specs: {
+                    lokasi: 'Sisi Timur Puncak Kelimutu (Berdampingan langsung dengan Tiwu Nuwa Muri)',
+                    luas: '± 4,0 Hektar dengan kedalaman mencapai ± 64 meter',
+                    warnaDominan: 'Merah kecokelatan, hijau lumut, cokelat tua, hingga hitam',
+                    spektralRGB: 'R: 165 | G: 82 | B: 64 (Pada fase oksidasi besi / merah kecokelatan)',
+                    faktorKimia: 'Tinggi kandungan ion besi (Fe) dan mangan yang mudah teroksidasi saat suhu dan pasokan oksigen kawah berubah.'
+                }
+            },
+            nuwamuri: {
+                name: 'Tiwu Nuwa Muri Koo Fai (Danau Muda-Mudi)',
+                summary: 'Danau kawah terbesar di kawasan puncak Kelimutu yang terletak berdampingan dengan Tiwu Ata Polo. Dikenal sebagai ikon visual utama Kelimutu karena warna hijau toskanya yang cerah.',
+                makna: 'Dipercaya menjadi tempat bersemayamnya arwah para pemuda dan pemudi yang meninggal pada usia muda dengan hati yang bersih.',
+                legenda: 'Ko\'ofai dan Nuwa Muri adalah sepasang remaja yatim piatu yang diasuh oleh Ata Bupu. Saat Ata Polo datang menagih janji untuk memangsa mereka ketika dewasa, keduanya bersembunyi di dalam gua hingga ikut tertelan bumi dan memunculkan danau luas berwarna hijau toska.',
+                specs: {
+                    lokasi: 'Sisi Timur Puncak Kelimutu (Tepat di sebelah Tiwu Ata Polo)',
+                    luas: '± 5,5 Hektar (Terluas) dengan kedalaman ± 127 meter',
+                    warnaDominan: 'Hijau toska cerah, hijau zamrud, hingga biru kehijauan',
+                    spektralRGB: 'R: 52 | G: 196 | B: 182 (Intensitas tinggi pada kanal Hijau dan Biru)',
+                    faktorKimia: 'Tingginya aktivitas bualan fumarol bawah air yang membawa suspensi belerang koloidal dan tembaga terlarut.'
+                }
+            }
+        };
+
+        const QUIZ_QUESTIONS = [
+            {
+                q: '1. Danau manakah di kawasan puncak Kelimutu yang letaknya paling barat dan terpisah sendiri dari dua danau lainnya?',
+                options: ['Tiwu Ata Polo', 'Tiwu Ata Mbupu', 'Tiwu Nuwa Muri Koo Fai', 'Tiwu Konde Ratu'],
+                answer: 1,
+                explanation: 'Tiwu Ata Mbupu terletak paling barat dan terpisah sendiri dari dua kawah timur yang saling berdampingan.'
+            },
+            {
+                q: '2. Menurut kepercayaan masyarakat adat Suku Lio, Tiwu Nuwa Muri Koo Fai merupakan tempat bersemayamnya arwah...',
+                options: ['Para orang tua yang berbudi luhur', 'Para pelaku ilmu sihir dan kejahatan', 'Para pemuda dan pemudi yang meninggal di usia muda', 'Para raja dan panglima perang'],
+                answer: 2,
+                explanation: 'Tiwu Nuwa Muri Koo Fai bermakna Danau Muda-Mudi, tempat bersemayamnya arwah generasi muda.'
+            },
+            {
+                q: '3. Apa penyebab ilmiah utama terjadinya perubahan warna ekstrem pada air danau kawah Kelimutu?',
+                options: [
+                    'Pertumbuhan alga musiman akibat curah hujan tinggi',
+                    'Reaksi oksidasi-reduksi mineral logam (besi, mangan, belerang) akibat aktivitas gas vulkanik',
+                    'Pantulan warna langit dan awan orografis di ketinggian puncak',
+                    'Perbedaan kedalaman dasar pasir putih di setiap kawah'
+                ],
+                answer: 1,
+                explanation: 'Gas vulkanik dari dasar kawah memicu reaksi kimia pada mineral logam seperti besi dan belerang yang mengubah spektrum pantulan cahaya air.'
+            },
+            {
+                q: '4. Dalam legenda rakyat Kelimutu, siapakah nama petani tua yang melindungi dua anak yatim piatu dari ancaman pemangsa manusia?',
+                options: ['Ata Polo', 'Ata Bupu', 'Nuwa Muri', 'Ko\'ofai'],
+                answer: 1,
+                explanation: 'Ata Bupu adalah petani tua penuh kasih sayang yang melindungi Ko\'ofai dan Nuwa Muri.'
+            },
+            {
+                q: '5. Pada saat Tiwu Nuwa Muri Koo Fai menampilkan warna hijau toska cerah, dua kanal warna RGB manakah yang memiliki nilai intensitas paling dominan?',
+                options: ['Red dan Green', 'Green dan Blue', 'Red dan Blue', 'Hanya kanal Red'],
+                answer: 1,
+                explanation: 'Warna hijau toska terbentuk dari kombinasi intensitas tinggi pada kanal Green dan Blue.'
+            },
+            {
+                q: '6. Mengapa ruang warna HSV sering lebih unggul dibanding RGB saat melakukan segmentasi citra danau di pegunungan berkabut?',
+                options: [
+                    'Karena HSV tidak membutuhkan proses konversi piksel',
+                    'Karena HSV memisahkan informasi jenis warna (Hue) dari tingkat kecerahan/pencahayaan (Value)',
+                    'Karena ukuran file citra HSV selalu 10 kali lebih kecil',
+                    'Karena kamera digital hanya merekam format HSV'
+                ],
+                answer: 1,
+                explanation: 'Pemisahan komponen Hue dari Value membuat deteksi warna tetap stabil meski pencahayaan berubah akibat kabut tipis.'
+            },
+            {
+                q: '7. Metode perbaikan citra manakah yang efektif memperjelas batas tepi permukaan air dengan dinding kawah pada kondisi berkabut tanpa memperkuat noise secara berlebihan?',
+                options: [
+                    'Gaussian Blur ekstrem',
+                    'CLAHE (Contrast Limited Adaptive Histogram Equalization)',
+                    'Inversi warna negatif',
+                    'Kompresi lossy berulang'
+                ],
+                answer: 1,
+                explanation: 'CLAHE meningkatkan kontras lokal secara adaptif sekaligus membatasi penguatan derau pada area homogen seperti kabut.'
+            },
+            {
+                q: '8. Danau kawah manakah yang memiliki luas permukaan paling besar (± 5,5 hektar) di kompleks puncak Kelimutu?',
+                options: ['Tiwu Ata Mbupu', 'Tiwu Ata Polo', 'Tiwu Nuwa Muri Koo Fai', 'Ketiganya memiliki luas identik'],
+                answer: 2,
+                explanation: 'Tiwu Nuwa Muri Koo Fai memiliki luas permukaan sekitar 5,5 hektar, terbesar di antara ketiganya.'
+            },
+            {
+                q: '9. Apa nama upacara adat tahunan Suku Lio yang dilaksanakan di kawasan Kelimutu untuk memberi sesaji penghormatan kepada arwah leluhur?',
+                options: ['Pati Ka Du\'a Bapu Ata Mata', 'Pasola Wanokaka', 'Caci Manggarai', 'Reba Ngada'],
+                answer: 0,
+                explanation: 'Pati Ka Du\'a Bapu Ata Mata adalah ritual adat Suku Lio memberi makan arwah leluhur di puncak Kelimutu.'
+            },
+            {
+                q: '10. Pada saat Tiwu Ata Polo berubah warna menjadi merah kecokelatan, ion mineral apakah yang umumnya mengalami proses oksidasi?',
+                options: ['Natrium klorida (NaCl)', 'Ion Besi (Fe)', 'Kalsium karbonat (CaCO3)', 'Silika murni (SiO2)'],
+                answer: 1,
+                explanation: 'Oksidasi ion besi terlarut menjadi ion feri (Fe3+) menghasilkan rona merah hingga cokelat kemerahan pada air kawah.'
+            }
+        ];
+
+        function getDefaultState() {
+            return {
+                identity: { name: '', nim: '', group: '', institution: '' },
+                completedModules: [],
+                quizHistory: [],
+                lastUpdated: null
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                return { ...getDefaultState(), ...JSON.parse(raw) };
+            } catch (e) {
+                return getDefaultState();
+            }
+        }
+
+        function saveState(state) {
+            state.lastUpdated = new Date().toLocaleString('id-ID');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderDashboard();
+        }
+
+        let appState = loadState();
+
+        function renderDashboard() {
+            const id = appState.identity;
+            document.getElementById('reader-name').value = id.name || '';
+            document.getElementById('reader-nim').value = id.nim || '';
+            document.getElementById('reader-group').value = id.group || '';
+            document.getElementById('reader-institution').value = id.institution || '';
+
+            // Update Sidebar Profile & Header Badge
+            const badge = document.getElementById('dashboard-user-badge');
+            const sbName = document.getElementById('sidebar-user-name');
+            const sbNim = document.getElementById('sidebar-user-nim');
+
+            if (id.name) {
+                badge.textContent = `Pembaca: ${id.name}${id.nim ? ' (' + id.nim + ')' : ''}`;
+                badge.style.background = '#dcfce7';
+                badge.style.color = '#166534';
+                sbName.textContent = id.name;
+                sbNim.textContent = `${id.nim || '-'} ${id.group ? '• ' + id.group : ''}`;
+            } else {
+                badge.textContent = 'Mode Tamu (Belum Tersimpan)';
+                badge.style.background = '#fef3c7';
+                badge.style.color = '#92400e';
+                sbName.textContent = 'Mode Tamu';
+                sbNim.textContent = 'Isi identitas di Dasbor';
+            }
+
+            // Progres Materi
+            const totalMods = 4;
+            const doneCount = appState.completedModules.length;
+            const pct = Math.round((doneCount / totalMods) * 100);
+            document.getElementById('stat-materi').textContent = `${doneCount} / ${totalMods}`;
+            document.getElementById('stat-materi-pct').textContent = `${pct}% modul selesai dibaca`;
+            document.getElementById('sidebar-materi-badge').textContent = `${doneCount}/${totalMods}`;
+
+            document.querySelectorAll('.materi-card').forEach(card => {
+                const modId = card.getAttribute('data-module-id');
+                const btn = card.querySelector('.read-toggle-btn');
+                if (appState.completedModules.includes(modId)) {
+                    card.classList.add('completed');
+                    btn.classList.add('done');
+                    btn.textContent = '✓ Sudah Dibaca';
+                } else {
+                    card.classList.remove('completed');
+                    btn.classList.remove('done');
+                    btn.textContent = 'Tandai Selesai';
+                }
+            });
+
+            // Skor Kuis
+            const history = appState.quizHistory;
+            if (history.length > 0) {
+                const best = Math.max(...history.map(item => item.score));
+                document.getElementById('stat-best-score').textContent = `${best} / 100`;
+                document.getElementById('stat-attempts').textContent = `Total ${history.length} kali percobaan`;
+                document.getElementById('sidebar-quiz-badge').textContent = `${best}`;
+            } else {
+                document.getElementById('stat-best-score').textContent = '-';
+                document.getElementById('stat-attempts').textContent = 'Belum ada percobaan kuis';
+                document.getElementById('sidebar-quiz-badge').textContent = '-';
+            }
+
+            if (appState.lastUpdated) {
+                document.getElementById('stat-last-updated').textContent = `Update: ${appState.lastUpdated}`;
+            }
+
+            const tbody = document.getElementById('score-history-body');
+            if (history.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Belum ada riwayat pengerjaan kuis.</td></tr>';
+            } else {
+                tbody.innerHTML = history.map((item, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${item.time}</td>
+                        <td><strong>${item.name || 'Tamu'}</strong></td>
+                        <td>${item.nim || '-'}</td>
+                        <td><strong>${item.score}</strong> / 100</td>
+                        <td>${item.grade}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        document.getElementById('reader-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            appState.identity = {
+                name: document.getElementById('reader-name').value.trim(),
+                nim: document.getElementById('reader-nim').value.trim(),
+                group: document.getElementById('reader-group').value.trim(),
+                institution: document.getElementById('reader-institution').value.trim()
+            };
+            saveState(appState);
+
+            const toast = document.getElementById('identity-toast');
+            toast.style.display = 'block';
+            toast.style.background = '#dcfce7';
+            toast.style.color = '#166534';
+            toast.textContent = `Identitas atas nama "${appState.identity.name}" berhasil disimpan.`;
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', function() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            const safeUser = (appState.identity.name || 'pembaca').replace(/\s+/g, '_').toLowerCase();
+            dlAnchor.setAttribute("download", `rekap_kelimutu_${safeUser}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('btn-reset-data').addEventListener('click', function() {
+            if (confirm('Hapus seluruh data identitas, progres materi, dan riwayat skor kuis yang tersimpan?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                appState = getDefaultState();
+                renderDashboard();
+            }
+        });
+
+        function toggleModuleRead(modId) {
+            const idx = appState.completedModules.indexOf(modId);
+            if (idx === -1) {
+                appState.completedModules.push(modId);
+            } else {
+                appState.completedModules.splice(idx, 1);
+            }
+            saveState(appState);
+        }
+
+        function filterCatalog(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            document.querySelectorAll('#catalog-grid .image-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function showDetail(lakeKey) {
+            const data = LAKE_DETAILS[lakeKey];
+            const target = document.getElementById('detail-info');
+            if (!data || !target) return;
+
+            target.innerHTML = `
+                <h3 style="margin-top:0; color:var(--primary-dark);">${data.name}</h3>
+                <p style="line-height:1.65;">${data.summary}</p>
+                <ul style="padding-left:20px; line-height:1.65; margin-bottom:16px;">
+                    <li style="margin-bottom:8px;"><strong>Makna Budaya &amp; Penghuni:</strong> ${data.makna}</li>
+                    <li><strong>Kisah Legenda Suku Lio:</strong> ${data.legenda}</li>
+                </ul>
+                <h4 style="margin-bottom:8px; color:var(--primary-dark);">Parameter Teknis &amp; Analisis Citra Digital</h4>
+                <table class="spec-table">
+                    <tr><th>Lokasi Geografis</th><td>${data.specs.lokasi}</td></tr>
+                    <tr><th>Luas &amp; Kedalaman</th><td>${data.specs.luas}</td></tr>
+                    <tr><th>Variasi Warna Dominan</th><td>${data.specs.warnaDominan}</td></tr>
+                    <tr><th>Profil Spektral RGB</th><td>${data.specs.spektralRGB}</td></tr>
+                    <tr><th>Faktor Geokimia</th><td>${data.specs.faktorKimia}</td></tr>
+                </table>
+            `;
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function drawSpectralChart() {
+            const canvas = document.getElementById('spectralChart');
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const lakes = [
+                { label: 'Ata Mbupu', rgb: [68, 138, 185] },
+                { label: 'Ata Polo', rgb: [165, 82, 64] },
+                { label: 'Nuwa Muri', rgb: [52, 196, 182] }
+            ];
+            const colors = ['#ef4444', '#22c55e', '#3b82f6'];
+            const padLeft = 40;
+            const padBottom = 32;
+            const padTop = 24;
+            const chartH = h - padBottom - padTop;
+            const maxVal = 255;
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.fillStyle = '#64748b';
+            ctx.font = '11px sans-serif';
+            [0, 128, 255].forEach(val => {
+                const y = padTop + chartH - (val / maxVal) * chartH;
+                ctx.beginPath();
+                ctx.moveTo(padLeft, y);
+                ctx.lineTo(w - 15, y);
+                ctx.stroke();
+                ctx.fillText(val, 8, y + 4);
+            });
+
+            const groupWidth = (w - padLeft - 20) / lakes.length;
+            const barWidth = 22;
+
+            lakes.forEach((lake, gIdx) => {
+                const startX = padLeft + gIdx * groupWidth + 24;
+                lake.rgb.forEach((val, bIdx) => {
+                    const barH = (val / maxVal) * chartH;
+                    const x = startX + bIdx * (barWidth + 5);
+                    const y = padTop + chartH - barH;
+                    ctx.fillStyle = colors[bIdx];
+                    ctx.fillRect(x, y, barWidth, barH);
+                });
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.fillText(lake.label, startX + 4, h - 10);
+            });
+
+            const legLabels = ['R (Merah)', 'G (Hijau)', 'B (Biru)'];
+            legLabels.forEach((txt, idx) => {
+                const lx = padLeft + idx * 95;
+                ctx.fillStyle = colors[idx];
+                ctx.fillRect(lx, 6, 10, 10);
+                ctx.fillStyle = '#334155';
+                ctx.font = '11px sans-serif';
+                ctx.fillText(txt, lx + 14, 15);
+            });
+        }
+
+        function renderQuiz() {
+            const wrapper = document.getElementById('quiz-questions-wrapper');
+            wrapper.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => `
+                <div class="quiz-question-block" id="q-block-${qIdx}">
+                    <div class="quiz-question-title">${item.q}</div>
+                    ${item.options.map((opt, oIdx) => `
+                        <label class="quiz-option">
+                            <input type="radio" name="q${qIdx}" value="${oIdx}" required>
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                    <div class="quiz-feedback" id="q-feedback-${qIdx}"></div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('quiz-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let correctCount = 0;
+
+            QUIZ_QUESTIONS.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+                const fb = document.getElementById(`q-feedback-${qIdx}`);
+                const userAns = selected ? parseInt(selected.value, 10) : -1;
+
+                fb.style.display = 'block';
+                if (userAns === item.answer) {
+                    correctCount++;
+                    fb.style.background = '#dcfce7';
+                    fb.style.color = '#166534';
+                    fb.innerHTML = `<strong>✓ Benar!</strong> ${item.explanation}`;
+                } else {
+                    fb.style.background = '#fee2e2';
+                    fb.style.color = '#991b1b';
+                    fb.innerHTML = `<strong>✕ Kurang Tepat.</strong> Jawaban benar: <em>${item.options[item.answer]}</em>. ${item.explanation}`;
+                }
+            });
+
+            const score = correctCount * 10;
+            let grade = 'Perlu Mengulang Materi';
+            if (score >= 90) grade = 'Sangat Memuaskan (A)';
+            else if (score >= 75) grade = 'Baik (B)';
+            else if (score >= 60) grade = 'Cukup (C)';
+
+            const banner = document.getElementById('quiz-result-banner');
+            banner.style.display = 'block';
+            const userName = appState.identity.name || 'Pembaca (Tamu)';
+            banner.innerHTML = `
+                <h3 style="margin:0 0 6px; color:#1e3a8a;">Hasil Evaluasi: ${score} / 100 (${grade})</h3>
+                <p style="margin:0; font-size:0.93rem;">
+                    Terima kasih, <strong>${userName}</strong>! Anda menjawab benar <strong>${correctCount}</strong> dari <strong>${QUIZ_QUESTIONS.length}</strong> soal. Skor otomatis disimpan ke dasbor.
+                </p>
+            `;
+
+            appState.quizHistory.unshift({
+                time: new Date().toLocaleString('id-ID'),
+                name: appState.identity.name || 'Tamu',
+                nim: appState.identity.nim || '-',
+                score: score,
+                grade: grade
+            });
+            saveState(appState);
+            banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        document.getElementById('btn-reset-quiz').addEventListener('click', function() {
+            document.getElementById('quiz-form').reset();
+            document.querySelectorAll('.quiz-feedback').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById('quiz-result-banner').style.display = 'none';
+        });
+
+        // Inisialisasi Awal
+        renderQuiz();
+        renderDashboard();
+        drawSpectralChart();
+    </script>
+</body>
+</html>

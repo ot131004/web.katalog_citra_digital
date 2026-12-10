@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Citra Digital Danau Kelimutu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Video latar belakang tetap memenuhi seluruh layar beranda */
+    .page-bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Lapisan gelap merata agar seluruh elemen & teks di atas video terbaca jelas */
+    .page-bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 31, 0.66);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body {
+      position: relative;
+      background: transparent !important;
+      color: #ffffff;
+    }
+
+    /* Header menyatu di atas video */
+    .site-header {
+      position: relative;
+      z-index: 5;
+      background: rgba(9, 27, 31, 0.45);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+    }
+
+    .site-header .brand,
+    .site-header .navigation a {
+      color: #ffffff;
+    }
+
+    .site-header .brand-sub {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .site-header .navigation a:hover,
+    .site-header .navigation a.active {
+      color: #7ef2e6;
+    }
+
+    /* Bagian hero */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      padding: 64px 24px;
+      background: transparent !important;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      color: #ffffff !important;
+      margin: 8px 0 12px;
+    }
+
+    .hero-content h1 span {
+      color: #7ef2e6;
+    }
+
+    .hero-description {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .hero-content .button-outline {
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-content .button-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Menjaga kartu & band tetap terbaca rapi di atas latar video */
+    .section h2,
+    .download-band h2,
+    .download-band p {
+      color: #ffffff;
+    }
+
+    .feature-card {
+      background: rgba(13, 36, 41, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .download-band {
+      background: rgba(13, 36, 41, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .site-footer {
+      position: relative;
+      background: rgba(9, 27, 31, 0.78);
+      backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: 440px;
+        padding: 48px 20px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-content {
+        margin: 0 auto;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .site-header .navigation.open {
+        background: rgba(9, 27, 31, 0.95);
+        padding: 14px 18px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <video class="page-bg-video" autoplay muted loop playsinline preload="metadata">
+    <source src="assets/video_kelimutu.mp4" type="video/mp4">
+    Browser Anda tidak mendukung pemutar video.
+  </video>
+  <div class="page-bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">K</span>
+      <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+    <nav class="navigation">
+      <a class="active" href="index.html">Beranda</a>
+      <a href="pages/katalog.html">Katalog Citra</a>
+      <a href="pages/pengolahan.html">Pengolahan Citra</a>
+      <a href="pages/materi.html">Materi</a>
+      <a href="pages/asisten.html">Asisten</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="eyebrow">KELOMPOK 2 · KATALOG CITRA DIGITAL</p>
+        <h1>Menjelajahi Keindahan <span>Danau Kelimutu</span></h1>
+        <p class="hero-description">
+          Pelajari citra digital, karakteristik warna, dan keunikan tiga danau kawah Kelimutu melalui katalog pembelajaran interaktif.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">JELAJAHI WEBSITE</p>
+          <h2>Fitur pembelajaran</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <a class="feature-card" href="pages/katalog.html">
+          <span class="feature-icon">▧</span>
+          <h3>Katalog Citra</h3>
+          <p>Kumpulan citra Kelimutu dengan deskripsi masing-masing.</p>
+          <span class="text-link">Buka katalog →</span>
+        </a>
+
+        <a class="feature-card" href="pages/pengolahan.html">
+          <span class="feature-icon">◉</span>
+          <h3>Pengolahan Citra</h3>
+          <p>Kenali Canvas API, RGB, dan konversi warna YCbCr.</p>
+          <span class="text-link">Coba fitur →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="download-band container">
+      <div>
+        <p class="eyebrow">SUMBER BELAJAR</p>
+        <h2>Video Interaktif</h2>
+        <p>Materi pengantar dengan pertanyaan pemahaman.</p>
+      </div>
+      <a class="button button-primary" href="pages/video-interaktif.html">Putar Video Interaktif</a>
+    </section>
+
+    <section class="download-band container">
+      <div>
+        <p class="eyebrow">SUMBER BELAJAR</p>
+        <h2>Video Pembelajaran</h2>
+        <p>Buka halaman untuk tonton video pembelajaran dan menjawab kuis yang diberikan.</p>
+      </div>
+      <a class="button button-primary" href="pages/video-pembelajaran.html">Putar Video Pembelajaran</a>
+    </section>
+
+    <section class="download-band container">
+      <div>
+        <p class="eyebrow">SUMBER BELAJAR</p>
+        <h2>Materi dapat dibaca atau diunduh</h2>
+        <p>Buka halaman materi untuk membaca isi pembelajaran dan mengunduh dokumen yang disediakan.</p>
+      </div>
+      <a class="button button-light" href="pages/materi.html">Lihat / Unduh Materi</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Kelompok 2 · Katalog Citra Digital Danau Kelimutu</span>
+    <span>Belajar teknologi melalui kekayaan alam Indonesia.</span>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.navigation');
+    if (menuButton && navigation) {
+      menuButton.addEventListener('click', () => {
+        const opened = navigation.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(opened));
+      });
+    }
+  </script>
+</body>
+</html>

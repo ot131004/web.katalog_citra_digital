@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pengolahan Citra | Kelimutu</title><link rel="stylesheet" href="../css/style.css"></head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">K</span>
+      <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Buka navigasi">☰</button>
+    <nav class="navigation">
+      <a href="../index.html">Beranda</a>
+      <a href="katalog.html">Katalog Citra</a>
+      <a class="active" href="pengolahan.html">Pengolahan Citra</a>
+      <a href="materi.html">Materi</a>
+      <a href="asisten.html">Asisten</a>
+    </nav>
+  </header>
+<section class="page-hero">
+  <p class="eyebrow">PRAKTIKUM DIGITAL</p>
+  <h1>Pengolahan Citra</h1>
+  <p>Pelajari dasar model warna RGB dan konsep pemisahan luminans-krominans pada YCbCr.</p>
+</section>
+<main class="content-wrap">
+  <section class="content-card">
+    <h2>Eksperimen model warna RGB</h2>
+    <p>Geser nilai merah, hijau, dan biru untuk melihat perubahan warna. Ini adalah simulasi dasar komposisi warna RGB.</p>
+    <label>Red (R): <input class="rgb-slider" id="red" type="range" min="0" max="255" value="90"></label><br>
+    <label>Green (G): <input class="rgb-slider" id="green" type="range" min="0" max="255" value="145"></label><br>
+    <label>Blue (B): <input class="rgb-slider" id="blue" type="range" min="0" max="255" value="120"></label>
+    <div class="canvas-preview" id="color-swatch"></div>
+    <strong id="rgb-output">RGB(90, 145, 120)</strong>
+  </section>
+<section class="content-card">
+  <h2>Mengenal YCbCr</h2>
+  <p><b>Y</b> mewakili luminans atau tingkat terang, sedangkan <b>Cb</b> dan <b>Cr</b> mewakili informasi krominans (perbedaan komponen warna). Model ini banyak digunakan dalam sistem video dan kompresi citra.</p>
+  <p>Pengembangan berikutnya: tambahkan unggah citra, gambar pada elemen Canvas, lalu buat fungsi konversi RGB ke YCbCr per piksel.</p>
+<div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+  <input id="image-upload" type="file" accept="image/*">
+  <button id="convert-ycbcr" type="button">Konversi ke YCbCr</button>
+  <button id="reset-image" type="button">Reset Citra Asli</button>
+</div>
+<canvas id="image-canvas" width="600" height="180" style="width:100%;max-width:600px;border:1px dashed #9aafa2;border-radius:8px"></canvas>
+<p id="ycbcr-info" style="margin-top:8px;font-size:0.9rem"></p>
+</section>
+</main>
+<footer class="site-footer">
+  <span>© 2026 Kelompok 2</span>
+  <span>Katalog Citra Digital Danau Kelimutu</span>
+</footer>
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.navigation');
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', () => {
+    const opened = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(opened));
+  });
+}
+</script>
+<script>
+
+function showColorInfo() {
+  const r = Number(document.getElementById('red').value);
+  const g = Number(document.getElementById('green').value);
+  const b = Number(document.getElementById('blue').value);
+  const swatch = document.getElementById('color-swatch');
+  const output = document.getElementById('rgb-output');
+
+  if (swatch) {
+    swatch.style.backgroundImage = 'none';
+    swatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+  }
+  if (output) output.textContent = `RGB(${r}, ${g}, ${b})`;
+}
+document.querySelectorAll('.rgb-slider').forEach(slider => slider.addEventListener('input', showColorInfo));
+</script>
+<script>
+const imageUpload = document.getElementById('image-upload');
+const convertBtn = document.getElementById('convert-ycbcr');
+const resetBtn = document.getElementById('reset-image');
+const imageCanvas = document.getElementById('image-canvas');
+const ycbcrInfo = document.getElementById('ycbcr-info');
+const ctx = imageCanvas ? imageCanvas.getContext('2d') : null;
+let originalImageData = null;
+
+function clampByte(val) {
+  return Math.max(0, Math.min(255, Math.round(val)));
+}
+
+function rgbToYCbCrPixel(r, g, b) {
+  const y = 0.299 * r + 0.587 * g + 0.114 * b;
+  const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+  const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+  return { y, cb, cr };
+}
+
+if (imageUpload && ctx) {
+  imageUpload.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxWidth = 600;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        imageCanvas.width = Math.round(img.width * scale);
+        imageCanvas.height = Math.round(img.height * scale);
+        ctx.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
+        ctx.drawImage(img, 0, 0, imageCanvas.width, imageCanvas.height);
+        originalImageData = ctx.getImageData(0, 0, imageCanvas.width, imageCanvas.height);
+        if (ycbcrInfo) {
+          ycbcrInfo.textContent = `Citra dimuat (${imageCanvas.width}x${imageCanvas.height} px). Klik "Konversi ke YCbCr" untuk memproses per piksel.`;
+        }
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+if (convertBtn && ctx) {
+  convertBtn.addEventListener('click', () => {
+    if (!originalImageData) {
+      if (ycbcrInfo) ycbcrInfo.textContent = 'Silakan unggah citra terlebih dahulu.';
+      return;
+    }
+    const { width, height } = imageCanvas;
+    const srcData = originalImageData.data;
+    const outImageData = ctx.createImageData(width, height);
+    const dstData = outImageData.data;
+
+    for (let i = 0; i < srcData.length; i += 4) {
+      const r = srcData[i];
+      const g = srcData[i + 1];
+      const b = srcData[i + 2];
+      const a = srcData[i + 3];
+
+      const { y, cb, cr } = rgbToYCbCrPixel(r, g, b);
+
+      // Visualisasi nilai YCbCr ke piksel canvas
+      dstData[i] = clampByte(y);
+      dstData[i + 1] = clampByte(cb);
+      dstData[i + 2] = clampByte(cr);
+      dstData[i + 3] = a;
+    }
+
+    ctx.putImageData(outImageData, 0, 0);
+    const sample = rgbToYCbCrPixel(srcData[0], srcData[1], srcData[2]);
+    if (ycbcrInfo) {
+      ycbcrInfo.textContent = `Konversi selesai (${width * height} piksel). Contoh piksel (0,0) RGB(${srcData[0]}, ${srcData[1]}, ${srcData[2]}) → Y=${sample.y.toFixed(1)}, Cb=${sample.cb.toFixed(1)}, Cr=${sample.cr.toFixed(1)}.`;
+    }
+  });
+}
+
+if (resetBtn && ctx) {
+  resetBtn.addEventListener('click', () => {
+    if (!originalImageData) return;
+    ctx.putImageData(originalImageData, 0, 0);
+    if (ycbcrInfo) ycbcrInfo.textContent = 'Citra dikembalikan ke RGB asli.';
+  });
+}
+</script>
+</body>
+</html>
