@@ -3,67 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Interaktif | Kelimutu</title>
+  <title>Video Interaktif | Kelimutu</judul>
   <style>
     :root {
       --primary: #087f83;
       --primary-dark: #075f63;
       --ink: #183238;
-      --muted: #64777b;
+      --dibisukan: #64777b;
       --surface: #ffffff;
-      --background: #f3f8f7;
-      --line: #dce9e7;
+      --latar belakang: #f3f8f7;
+      --baris: #dce9e7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
+      Jenis huruf: Arial, Helvetica, sans-serif;
+      warna: var(--tinta);
       background: var(--background);
       line-height: 1.6;
     }
-    a { color: inherit; text-decoration: none; }
+    a { warna: mewarisi; dekorasi teks: tidak ada; }
     .site-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 20px; padding: 15px 6%; background: #fff;
-      box-shadow: 0 3px 18px #1234; position: sticky; top: 0; z-index: 5;
+      bayangan kotak: 0 3px 18px #1234; posisi: lengket; atas: 0; z-index: 5;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .brand-mark {
+    .merek-merek {
       display: grid; place-items: center; width: 40px; height: 40px;
-      border-radius: 12px; background: var(--primary); color: #fff; font-size: 21px;
+      radius-batas: 12px; latar belakang: var(--primary); warna: #fff; ukuran-font: 21px;
     }
     .brand-sub { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
-    .navigation { display: flex; flex-wrap: wrap; gap: 20px; }
-    .navigation a { color: #40575b; font-size: 14px; }
-    .navigation a:hover, .navigation a.active { color: var(--primary); }
+    .navigasi { display: flex; flex-wrap: wrap; gap: 20px; }
+    .navigasi a { warna: #40575b; ukuran font: 14px; }
+    .navigasi a:hover, .navigasi a.aktif { warna: var(--primary); }
     .menu-toggle { display: none; border: 0; background: var(--primary); color: white; padding: 8px 12px; border-radius: 8px; }
     .page-hero {
       padding: 55px 20px 45px; text-align: center; color: white;
-      background: linear-gradient(120deg, #075f63, #159b91);
+      latar belakang: gradien linier (120 derajat, #075f63, #159b91);
     }
-    .eyebrow { letter-spacing: 2px; font-size: 12px; font-weight: 700; opacity: .85; }
+    .alis { spasi antar huruf: 2px; ukuran font: 12px; ketebalan font: 700; opasitas: 0,85; }
     .page-hero h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); }
     .page-hero p { max-width: 700px; margin: 0 auto; }
     .content-wrap { width: min(1000px, 92%); margin: 35px auto 60px; }
     .content-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      latar belakang: var(--permukaan); batas: 1px solid var(--garis); radius batas: 18px;
       padding: 25px; margin: 22px 0; box-shadow: 0 8px 28px #173b3b0b;
     }
     .content-card h2 { margin-top: 0; }
     .video-container { max-width: 900px; margin: auto; }
-    video { display: block; width: 100%; border-radius: 14px; background: #101819; }
+    .video-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101819; }
+    .video-wrapper #videoKelimutu { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video-help { color: var(--muted); font-size: 14px; margin-bottom: 0; }
     .quiz-popup {
       display: none; margin-top: 18px; padding: 24px;
-      border: 2px solid var(--primary); border-radius: 15px; background: #f4fbfa;
+      batas: 2px solid var(--primary); radius batas: 15px; latar belakang: #f4fbfa;
     }
     .quiz-popup.show { display: block; }
     .quiz-popup h3 { margin: 0 0 8px; color: var(--primary-dark); }
     #pilihan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
     .quiz-option, .continue-button {
-      border: 0; border-radius: 9px; padding: 12px 15px; cursor: pointer;
-      font-size: 15px; background: var(--primary); color: white;
+      batas: 0; radius batas: 9px; padding: 12px 15px; kursor: penunjuk;
+      Ukuran font: 15px; latar belakang: var(--primary); warna: putih;
     }
     .quiz-option { text-align: left; background: white; color: var(--ink); border: 1px solid var(--line); }
     .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: #e8f6f4; }
@@ -75,9 +76,9 @@
     @media (max-width: 720px) {
       .site-header { flex-wrap: wrap; }
       .menu-toggle { display: block; }
-      .navigation { display: none; width: 100%; flex-direction: column; gap: 12px; padding: 10px 0; }
-      .navigation.open { display: flex; }
-      #pilihan { grid-template-columns: 1fr; }
+      .navigasi { display: none; width: 100%; flex-direction: column; gap: 12px; padding: 10px 0; }
+      .navigasi.buka { tampilan: flex; }
+      #pilihan { kolom-templat-grid: 1fr; }
       .content-card { padding: 18px; }
     }
   </style>
@@ -89,7 +90,7 @@
       <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
     </a>
     <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
-    <nav class="navigation">
+    <nav class="navigasi">
       <a href="../index.html">Beranda</a>
       <a href="katalog.html">Katalog Citra</a>
       <a href="pengolahan.html">Pengolahan Citra</a>
@@ -107,11 +108,9 @@
   <main class="content-wrap">
     <section class="content-card video-container">
       <h2>Video Pengenalan Danau Kelimutu</h2>
-      <video id="videoKelimutu" controls preload="metadata">
-        <!-- Simpan video di folder assets dan samakan nama file dengan alamat di bawah ini. -->
-        <source src="../assets/video_interaktif_pembelajaran.mp4" type="video/mp4">
-        Browser Anda tidak mendukung pemutar video.
-      </video>
+      <div class="video-wrapper">
+        <div id="videoKelimutu"></div>
+      </div>
       <p class="video-help">
         Video akan berhenti otomatis pada waktu tertentu untuk menjawab kuis.
       </p>
@@ -121,7 +120,7 @@
         <p id="pertanyaan"></p>
         <div id="pilihan"></div>
         <p id="feedback"></p>
-        <button id="lanjutVideo" class="continue-button" disabled>Lanjutkan Video</button>
+        <button id="lanjutVideo" class="continue-button" dinonaktifkan>Lanjutkan Video</button>
       </div>
       <p id="statusVideo" class="video-help" aria-live="polite"></p>
     </section>
@@ -136,12 +135,11 @@
     // Menu navigasi untuk tampilan HP.
     const menuButton = document.querySelector('.menu-toggle');
     const navigation = document.querySelector('.navigation');
-    menuButton.addEventListener('click', () => {
+    menuButton.addEventListener('klik', () => {
       const opened = navigation.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(opened));
     });
 
-    const video = document.getElementById('videoKelimutu');
     const popup = document.getElementById('quizPopup');
     const pertanyaan = document.getElementById('pertanyaan');
     const pilihan = document.getElementById('pilihan');
@@ -149,15 +147,13 @@
     const lanjut = document.getElementById('lanjutVideo');
     const statusVideo = document.getElementById('statusVideo');
 
-    // Waktu dalam detik: 0:35 (35), 1:09 (69), 1:35 (95), 2:11 (131), 2:48 (168),
-    // 3:22 (202), 4:01 (241), 4:36 (276), 5:15 (315), 5:51 (351)
     const daftarKuis = [
       {
         waktu: 35,
         soal: 'Pada pembelajaran ini, bagaimana sebuah pemandangan alam seperti Danau Kelimutu dipelajari dalam konteks teknologi digital?',
         opsi: [
-          'Direpresentasikan menjadi citra digital agar warna, pixel, grafik, dan pengolahannya dapat dipahami',
-          'Diubah menjadi teks narasi otomatis tanpa menyimpan data visual',
+          'Diwakili menjadi citra digital agar warna, piksel, grafik, dan pengolahannya dapat dipahami',
+          'Diubah teks menjadi narasi otomatis tanpa menyimpan data visual',
           'Dihapus detail warnanya agar hanya menjadi garis sketsa hitam-putih',
           'Dipindahkan posisinya pada peta tanpa menggunakan data gambar'
         ],
@@ -165,12 +161,12 @@
       },
       {
         waktu: 69,
-        soal: 'Di kabupaten dan pulau manakah Danau Kelimutu berada, serta apa bentuk dokumentasi digital yang umum digunakan?',
+        soal: 'Di kabupaten dan pulau di mana Danau Kelimutu berada, serta apa bentuk dokumentasi digital yang umum digunakan?',
         opsi: [
-          'Kabupaten Ende, Pulau Flores, NTT — didokumentasikan antara lain lewat foto digital dari kamera atau ponsel',
-          'Kabupaten Manggarai, Pulau Sumbawa, NTB — didokumentasikan lewat rekaman suara analog',
-          'Kabupaten Timor Tengah Selatan, Pulau Alor, NTT — didokumentasikan lewat peta kertas saja',
-          'Kabupaten Ngada, Pulau Komodo, NTT — didokumentasikan lewat cetakan film seluloid tanpa data'
+          'Kabupaten Ende, Pulau Flores, NTT — didokumentasikan antara lain melalui foto digital dari kamera atau ponsel',
+          'Kabupaten Manggarai, Pulau Sumbawa, NTB — didokumentasikan melalui rekaman suara analog',
+          'Kabupaten Timor Tengah Selatan, Pulau Alor, NTT — didokumentasikan melalui peta kertas saja',
+          'Kabupaten Ngada, Pulau Komodo, NTT — didokumentasikan melalui cetakan film seluloid tanpa data'
         ],
         benar: 0
       },
@@ -200,7 +196,7 @@
         waktu: 167,
         soal: 'Apa manfaat utama menyimpan data sejarah dan kondisi lingkungan kawasan Kelimutu dalam bentuk digital?',
         opsi: [
-          'Lebih mudah dipelajari dan dibandingkan dari waktu ke waktu',
+          'Lebih mudah dan dipelajari dari waktu ke waktu',
           'Membuat ukuran file gambar menjadi tidak terbatas',
           'Menghilangkan kebutuhan pencatatan batas kawasan',
           'Mengganti nama resmi kawasan taman nasional secara otomatis'
@@ -222,10 +218,10 @@
         waktu: 241,
         soal: 'Dalam representasi warna citra digital yang dibahas pada video, apa kepanjangan dari RGB?',
         opsi: [
-          'Raster, Graphic, Bitmap',
-          'Red, Green, Blue (merah, hijau, biru)',
-          'Resolution, Gamma, Brightness',
-          'Random, Gradient, Balance'
+          'Raster, Grafik, Bitmap',
+          'Merah, Hijau, Biru (merah, hijau, biru)',
+          'Resolusi, Gamma, Kecerahan',
+          'Acak, Gradien, Keseimbangan'
         ],
         benar: 1
       },
@@ -236,18 +232,18 @@
           'Komputer membaca data angka dari kombinasi nilai merah, hijau, dan biru untuk menghasilkan warna',
           'Komputer mencampur cat cair secara fisik di balik layar',
           'Komputer mengabaikan nilai warna dan hanya menampilkan tingkat abu-abu',
-          'Komputer menyalin warna dari satu pixel ke seluruh layar secara acak'
+          'Komputer menyalin warna dari satu piksel ke seluruh layar secara acak'
         ],
         benar: 0
       },
       {
         waktu: 315,
-        soal: 'Apa yang dimaksud dengan pixel dan bagaimana hubungannya dengan resolusi gambar?',
+        soal: 'Apa yang dimaksud dengan pixel dan bagaimana teknisnya dengan resolusi gambar?',
         opsi: [
-          'Pixel adalah elemen terkecil penyusun citra digital; makin banyak jumlah pixel, makin tinggi detail/resolusinya',
-          'Pixel adalah format file video; makin banyak pixel, makin rendah ketajaman gambar',
+          'Pixel adalah elemen terkecil penyusun citra digital; makin banyak jumlah piksel, makin tinggi detail/resolusinya',
+          'Pixel adalah format file video; makin banyak piksel, makin rendah kualitas gambar',
           'Pixel adalah nama alat pengambil foto; resolusi hanya ditentukan oleh ukuran layar HP',
-          'Pixel adalah garis batas antar-warna; resolusi tidak berpengaruh pada detail gambar'
+          'Pixel adalah garis batas antar warna; resolusi tidak berpengaruh pada detail gambar'
         ],
         benar: 0
       },
@@ -255,51 +251,53 @@
         waktu: 351,
         soal: 'Apa yang dapat kita lihat ketika sebuah foto Danau Kelimutu diperbesar (zoom in) hingga bagian penyusunnya?',
         opsi: [
-          'Gambar tersusun dari banyak kotak kecil (pixel) yang masing-masing memuat informasi termasuk warna',
+          'Gambar tersusun dari banyak kotak kecil (piksel) yang masing-masing memuat informasi termasuk warna',
           'Gambar berubah menjadi vektor tak terbatas tanpa batas kotak',
           'Seluruh warna danau menyatu menjadi satu nilai angka tunggal',
-          'Metadata kamera tampil sebagai teks di tengah danau'
+          'Metadata kamera ditampilkan sebagai teks di tengah danau'
         ],
         benar: 0
       }
     ];
 
-    let indeksKuis = 0;
+    biarkan pemain = null;
+    let pemantauWaktu = null;
+    misalkan indeksKuis = 0;
     let kuisSedangAktif = false;
-    let jawabanSudahDipilih = false;
+    biarkan jawabanSudahDipilih = false;
 
-    function tampilkanKuis(kuis) {
+    fungsi tampilkanKuis(kuis) {
       kuisSedangAktif = true;
       jawabanSudahDipilih = false;
-      video.pause();
+      jika (pemutar && pemutar.jedaVideo) pemutar.jedaVideo();
       popup.classList.add('show');
       pertanyaan.textContent = kuis.soal;
       pilihan.replaceChildren();
       feedback.textContent = 'Pilih satu jawaban untuk membuka tombol lanjutkan.';
       feedback.style.color = '';
       lanjut.disabled = true;
-      statusVideo.textContent = 'Video dijeda untuk kuis pada detik ' + kuis.waktu + '.';
+      statusVideo.textContent = 'Video dibuat untuk kuis pada detik ' + kuis.waktu + '.';
 
-      kuis.opsi.forEach((teksOpsi, index) => {
+      kuis.opsi.forEach((teksOpsi, indeks) => {
         const tombol = document.createElement('button');
         tombol.type = 'button';
         tombol.className = 'quiz-option';
         tombol.textContent = teksOpsi;
-        tombol.addEventListener('click', () => {
-          if (jawabanSudahDipilih) return;
+        tombol.addEventListener('klik', () => {
+          jika (jawaban Sudah Dipilih) kembalikan;
           jawabanSudahDipilih = true;
 
-          if (index === kuis.benar) {
+          jika (indeks === kuis.benar) {
             feedback.textContent = 'Benar! Jawaban Anda tepat.';
             feedback.style.color = '#087f45';
           } else {
-            feedback.textContent = 'Belum tepat. Jawaban yang benar: ' + kuis.opsi[kuis.benar] + '.';
+            feedback.textContent = 'Belum tepat. Jawaban yang benar: '+kuis.opsi[kuis.benar] + '.';
             feedback.style.color = '#b42318';
           }
 
           Array.from(pilihan.children).forEach((button, i) => {
             button.disabled = true;
-            if (i === kuis.benar) button.style.borderColor = '#087f45';
+            jika (i === kuis.benar) button.style.borderColor = '#087f45';
           });
           lanjut.disabled = false;
         });
@@ -307,31 +305,23 @@
       });
     }
 
-    function hentikanPadaKuisBerikutnya() {
+    fungsi periksaWaktuVideo() {
+      Jika (!player || typeof player.getCurrentTime !== 'function') maka kembalikan;
       if (indeksKuis >= daftarKuis.length || kuisSedangAktif) return;
+
+      const waktu sekarang = player.getCurrentTime();
       const kuis = daftarKuis[indeksKuis];
-      if (video.currentTime >= kuis.waktu) {
-        // Kunci posisi tepat pada titik kuis.
-        video.pause();
-        video.currentTime = kuis.waktu;
+
+      // Kunci posisi jika mencapai atau melewati titik kuis (mencegah skip)
+      if (waktuSekarang >= kuis.waktu) {
+        player.pauseVideo();
+        player.seekTo(kuis.waktu, true);
         tampilkanKuis(kuis);
       }
     }
 
-    video.addEventListener('timeupdate', hentikanPadaKuisBerikutnya);
-
-    // Mencegah pengguna melewati titik kuis dengan menggeser timeline.
-    video.addEventListener('seeking', () => {
-      if (kuisSedangAktif || indeksKuis >= daftarKuis.length) return;
-      const kuisBerikutnya = daftarKuis[indeksKuis];
-      if (video.currentTime > kuisBerikutnya.waktu) {
-        video.currentTime = kuisBerikutnya.waktu;
-        tampilkanKuis(kuisBerikutnya);
-      }
-    });
-
-    lanjut.addEventListener('click', () => {
-      if (!jawabanSudahDipilih) return;
+    lanjut.addEventListener('klik', () => {
+      jika (!jawabanSudahDipilih) kembalikan;
       popup.classList.remove('show');
       kuisSedangAktif = false;
       indeksKuis++;
@@ -339,21 +329,50 @@
       if (indeksKuis >= daftarKuis.length) {
         statusVideo.textContent = 'Semua kuis telah selesai. Silakan lanjutkan menonton video.';
       }
-      video.play().catch(() => {
-        statusVideo.textContent = 'Tekan tombol Play pada video untuk melanjutkan.';
-      });
-    });
-
-    video.addEventListener('error', () => {
-      statusVideo.textContent = 'Video tidak ditemukan. Periksa nama file dan lokasinya: assets/vidio1.mp4.';
-    });
-    video.addEventListener('loadedmetadata', () => {
-      statusVideo.textContent = 'Video berhasil dimuat. Durasi: ' + Math.floor(video.duration) + ' detik.';
-      const titikTidakTercapai = daftarKuis.filter(item => item.waktu >= video.duration);
-      if (titikTidakTercapai.length) {
-        statusVideo.textContent += ' Perhatian: durasi video lebih pendek dari salah satu titik kuis.';
+      jika (pemain && pemain.putarVideo) {
+        player.playVideo();
       }
     });
+
+    // Memuat API Pemutar IFrame YouTube
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    window.onYouTubeIframeAPIReady = function() {
+      player = new YT.Player('videoKelimutu', {
+        videoId: 'KT12ydxm58U',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        peristiwa: {
+          onReady: (event) => {
+            const durasi = Math.floor(event.target.getDuration());
+            statusVideo.textContent = 'Video YouTube berhasil dimuat. Durasi: '+durasi+'detik.';
+            const titikTidakTercapai = daftarKuis.filter(item => item.waktu >= durasi);
+            jika (titikTidakTercapai.length) {
+              statusVideo.textContent += ' Perhatian: durasi video lebih pendek dari salah satu titik kuis.';
+            }
+            pemantauWaktu = setInterval(periksaWaktuVideo, 300);
+          },
+          onStateChange: (event) => {
+            jika (event.data === YT.PlayerState.PLAYING) {
+              jika (kuisSedangAktif) {
+                player.pauseVideo();
+              } else {
+                periksaWaktuVideo();
+              }
+            }
+          },
+          satu kesalahan: () => {
+            statusVideo.textContent = 'Gagal memuat video YouTube. Periksa koneksi internet atau ketersediaan video.';
+          }
+        }
+      });
+    };
   </script>
 </body>
 </html>
