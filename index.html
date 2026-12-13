@@ -3,271 +3,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Citra Digital Danau Kelimutu</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Dasbor Beranda | Katalog Citra Digital Kelimutu</title>
   <style>
-    /* Video latar belakang tetap memenuhi seluruh layar beranda */
-    .page-bg-video {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      object-fit: cover;
-      z-index: -2;
-      pointer-events: none;
+    :root {
+      --primary: #087f83;
+      --primary-dark: #075f63;
+      --ink: #163236;
+      --muted: #557073;
+      --surface: #ffffff;
+      --background: #e6f6ee;
+      --mint-soft: #d5efe2;
+      --mint-panel: #edf9f3;
+      --line: #c4e4d4;
     }
-
-    /* Lapisan gelap merata agar seluruh elemen & teks di atas video terbaca jelas */
-    .page-bg-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 27, 31, 0.66);
-      z-index: -1;
-      pointer-events: none;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      position: relative;
-      background: transparent !important;
-      color: #ffffff;
-    }
-
-    /* Header menyatu di atas video */
-    .site-header {
-      position: relative;
-      z-index: 5;
-      background: rgba(9, 27, 31, 0.45);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: none;
-    }
-
-    .site-header .brand,
-    .site-header .navigation a {
-      color: #ffffff;
-    }
-
-    .site-header .brand-sub {
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .site-header .navigation a:hover,
-    .site-header .navigation a.active {
-      color: #7ef2e6;
-    }
-
-    /* Bagian hero */
-    .hero {
-      position: relative;
-      min-height: 520px;
-      display: flex;
-      align-items: center;
-      padding: 64px 24px;
-      background: transparent !important;
-    }
-
-    .hero-content {
-      max-width: 600px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.55;
       text-align: left;
     }
+    a { color: inherit; text-decoration: none; }
 
-    .hero-content h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.2;
-      color: #ffffff !important;
-      margin: 8px 0 12px;
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+      background: var(--background);
     }
 
-    .hero-content h1 span {
-      color: #7ef2e6;
-    }
-
-    .hero-description {
-      color: rgba(255, 255, 255, 0.92) !important;
-    }
-
-    .hero-actions {
+    .sidebar {
+      background: #dff3e9;
+      border-right: 1px solid var(--line);
+      padding: 24px 18px;
       display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-top: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
     }
-
-    .hero-content .button-outline {
-      color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.08);
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
+    .brand-title { font-weight: 700; font-size: 16px; color: var(--ink); }
+    .brand-sub { display: block; font-size: 11px; color: var(--muted); }
 
-    .hero-content .button-outline:hover {
-      background: rgba(255, 255, 255, 0.2);
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 8px 8px;
     }
-
-    /* Menjaga kartu & band tetap terbaca rapi di atas latar video */
-    .section h2,
-    .download-band h2,
-    .download-band p {
+    .nav-label:first-of-type { margin-top: 0; }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .side-nav a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #244749;
+      transition: 0.15s ease;
+    }
+    .side-nav a:hover {
+      background: #cbe9da;
+      color: var(--primary-dark);
+    }
+    .side-nav a.active {
+      background: var(--primary);
       color: #ffffff;
     }
-
-    .feature-card {
-      background: rgba(13, 36, 41, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+    .sidebar-footer {
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
     }
 
-    .feature-card p {
-      color: rgba(255, 255, 255, 0.85);
+    .main-area {
+      padding: 28px 34px 44px;
+      background: linear-gradient(180deg, #e7f7ef 0%, #dcf2e7 100%);
+    }
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #dff3e9;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 18px;
+    }
+    .menu-toggle {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .download-band {
-      background: rgba(13, 36, 41, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      padding: 32px;
+    .dash-header {
+      background: var(--mint-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
     }
-
-    .site-footer {
-      position: relative;
-      background: rgba(9, 27, 31, 0.78);
-      backdrop-filter: blur(6px);
-      color: rgba(255, 255, 255, 0.88);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    .dash-tag {
+      display: inline-block;
+      background: #c8ebd9;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
     }
+    .dash-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .dash-header p {
+      margin: 0 0 18px;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-main, .btn-sec {
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .btn-main {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-main:hover { background: var(--primary-dark); }
+    .btn-sec {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid #a9d5c0;
+    }
+    .btn-sec:hover { background: #eefaf4; }
 
-    @media (max-width: 900px) {
-      .hero {
-        min-height: 440px;
-        padding: 48px 20px;
-        justify-content: center;
-        text-align: center;
-      }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 22px; font-weight: 700; color: var(--primary-dark); margin: 4px 0 2px; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
 
-      .hero-content {
-        margin: 0 auto;
-        align-items: center;
-        text-align: center;
-      }
+    .section-heading {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .module-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #e1f4ea;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .module-card h3 { margin: 0 0 8px; font-size: 17px; }
+    .module-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .module-link { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+    .module-link:hover { text-decoration: underline; }
 
-      .hero-actions {
-        justify-content: center;
+    @media (max-width: 860px) {
+      .dashboard-shell { grid-template-columns: 1fr; }
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        display: none;
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
       }
-
-      .site-header .navigation.open {
-        background: rgba(9, 27, 31, 0.95);
-        padding: 14px 18px;
-        border-radius: 12px;
-      }
+      .sidebar.open { display: flex; }
+      .main-area { padding: 20px 16px 36px; }
     }
   </style>
 </head>
 <body>
-
-  <video class="page-bg-video" autoplay muted loop playsinline preload="metadata">
-    <source src="assets/video_kelimutu.mp4" type="video/mp4">
-    Browser Anda tidak mendukung pemutar video.
-  </video>
-  <div class="page-bg-overlay" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="index.html">
+  <div class="mobile-topbar">
+    <a class="brand" href="index.html" style="margin:0;padding:0;border:0;">
       <span class="brand-mark">K</span>
-      <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+      <span><span class="brand-title">Kelimutu</span><span class="brand-sub">Katalog Citra Digital</span></span>
     </a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false">Menu</button>
+  </div>
 
-    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark">K</span>
+          <span>
+            <span class="brand-title">Kelimutu</span>
+            <span class="brand-sub">Katalog Citra Digital</span>
+          </span>
+        </a>
 
-    <nav class="navigation">
-      <a class="active" href="index.html">Beranda</a>
-      <a href="pages/katalog.html">Katalog Citra</a>
-      <a href="pages/pengolahan.html">Pengolahan Citra</a>
-      <a href="pages/materi.html">Materi</a>
-      <a href="pages/asisten.html">Asisten</a>
-    </nav>
-  </header>
+        <p class="nav-label">Menu Utama</p>
+        <nav class="side-nav">
+          <a class="active" href="index.html">Beranda Dasbor</a>
+          <a href="pages/lab-virtual.html">Lab Virtual Citra</a>
+          <a href="pages/simulasi-3d.html">Simulasi 3D Kawah</a>
+          <a href="pages/video-pembelajaran.html">Video Interaktif</a>
+          <a href="pages/video-interaktif.html">Video Pembelajaran</a>
+        </nav>
 
-  <main>
-    <section class="hero container">
-      <div class="hero-content">
-        <p class="eyebrow">KELOMPOK 2 · KATALOG CITRA DIGITAL</p>
-        <h1>Menjelajahi Keindahan <span>Danau Kelimutu</span></h1>
-        <p class="hero-description">
-          Pelajari citra digital, karakteristik warna, dan keunikan tiga danau kawah Kelimutu melalui katalog pembelajaran interaktif.
+        <p class="nav-label">Katalog &amp; Materi</p>
+        <nav class="side-nav">
+          <a href="pages/katalog.html">Katalog Citra</a>
+          <a href="pages/pengolahan.html">Pengolahan Citra</a>
+          <a href="pages/materi.html">Materi Pembelajaran</a>
+          <a href="pages/asisten.html">Asisten Belajar</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Kelompok 2</strong></div>
+        <div>Katalog Citra Digital Danau Kelimutu</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="dash-header">
+        <span class="dash-tag">DASBOR PEMBELAJARAN · DANAU KELIMUTU</span>
+        <h1>Katalog &amp; Eksperimen Citra Digital Danau Kelimutu</h1>
+        <p>
+          Ruang kerja terpadu rata kiri untuk mempelajari representasi piksel, kanal warna RGB,
+          pengolahan citra digital, simulasi 3D topografi kawah, serta video pembelajaran dan interaktif.
         </p>
-      </div>
-    </section>
-
-    <section class="section container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">JELAJAHI WEBSITE</p>
-          <h2>Fitur pembelajaran</h2>
+        <div class="action-row">
+          <a class="btn-main" href="pages/lab-virtual.html">Buka Lab Virtual</a>
+          <a class="btn-sec" href="pages/simulasi-3d.html">Buka Simulasi 3D</a>
+          <a class="btn-sec" href="pages/video-pembelajaran.html">Video Interaktif</a>
+          <a class="btn-sec" href="pages/video-interaktif.html">Video Pembelajaran</a>
         </div>
-      </div>
+      </header>
 
-      <div class="feature-grid">
-        <a class="feature-card" href="pages/katalog.html">
-          <span class="feature-icon">▧</span>
-          <h3>Katalog Citra</h3>
-          <p>Kumpulan citra Kelimutu dengan deskripsi masing-masing.</p>
-          <span class="text-link">Buka katalog →</span>
-        </a>
+      <section class="kpi-grid" aria-label="Ringkasan Modul">
+        <div class="kpi-card">
+          <div class="kpi-label">DANAU KAWAH</div>
+          <div class="kpi-value">3 Kawah</div>
+          <div class="kpi-note">Ata Mbupu, Nuwa Muri, Ata Polo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MODEL WARNA</div>
+          <div class="kpi-value">RGB (0–255)</div>
+          <div class="kpi-note">Red, Green, Blue per piksel</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">LAB &amp; SIMULASI</div>
+          <div class="kpi-value">2 Mode Aktif</div>
+          <div class="kpi-note">Lab Citra 2D &amp; Topografi 3D</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MEDIA VIDEO</div>
+          <div class="kpi-value">2 Video</div>
+          <div class="kpi-note">Video Interaktif &amp; Pembelajaran</div>
+        </div>
+      </section>
 
-        <a class="feature-card" href="pages/pengolahan.html">
-          <span class="feature-icon">◉</span>
-          <h3>Pengolahan Citra</h3>
-          <p>Kenali Canvas API, RGB, dan konversi warna YCbCr.</p>
-          <span class="text-link">Coba fitur →</span>
-        </a>
-      </div>
-    </section>
+      <h2 class="section-heading">Modul Utama</h2>
+      <section class="module-grid">
+        <article class="module-card">
+          <div>
+            <span class="module-badge">MODUL 01 · KANVAS 2D</span>
+            <h3>Lab Virtual Pengolahan Citra</h3>
+            <p>Amati nilai RGB per koordinat (X, Y), atur kecerahan/kontras, thresholding, deteksi tepi Sobel, dan histogram piksel.</p>
+          </div>
+          <a class="module-link" href="pages/lab-virtual.html">Buka Lab Virtual →</a>
+        </article>
 
-    <section class="download-band container">
-      <div>
-        <p class="eyebrow">SUMBER BELAJAR</p>
-        <h2>Video Interaktif</h2>
-        <p>Materi pengantar dengan pertanyaan pemahaman.</p>
-      </div>
-      <a class="button button-primary" href="pages/video-interaktif.html">Putar Video Interaktif</a>
-    </section>
+        <article class="module-card">
+          <div>
+            <span class="module-badge">MODUL 02 · MESH 3D</span>
+            <h3>Simulasi 3D Kawah Kelimutu</h3>
+            <p>Putar model 3D elevasi kawasan kawah, ubah tampilan solid/wireframe, dan simulasikan perubahan warna air kawah.</p>
+          </div>
+          <a class="module-link" href="pages/simulasi-3d.html">Buka Simulasi 3D →</a>
+        </article>
 
-    <section class="download-band container">
-      <div>
-        <p class="eyebrow">SUMBER BELAJAR</p>
-        <h2>Video Pembelajaran</h2>
-        <p>Buka halaman untuk tonton video pembelajaran dan menjawab kuis yang diberikan.</p>
-      </div>
-      <a class="button button-primary" href="pages/video-pembelajaran.html">Putar Video Pembelajaran</a>
-    </section>
+        <article class="module-card">
+          <div>
+            <span class="module-badge">MODUL 03 · YOUTUBE</span>
+            <h3>Video Interaktif &amp; Kuis</h3>
+            <p>Tonton video interaktif yang berhenti otomatis pada titik waktu tertentu untuk menguji pemahaman konsep citra digital.</p>
+          </div>
+          <a class="module-link" href="pages/video-pembelajaran.html">Buka Video Interaktif →</a>
+        </article>
 
-    <section class="download-band container">
-      <div>
-        <p class="eyebrow">SUMBER BELAJAR</p>
-        <h2>Materi dapat dibaca atau diunduh</h2>
-        <p>Buka halaman materi untuk membaca isi pembelajaran dan mengunduh dokumen yang disediakan.</p>
-      </div>
-      <a class="button button-light" href="pages/materi.html">Lihat / Unduh Materi</a>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>© 2026 Kelompok 2 · Katalog Citra Digital Danau Kelimutu</span>
-    <span>Belajar teknologi melalui kekayaan alam Indonesia.</span>
-  </footer>
+        <article class="module-card">
+          <div>
+            <span class="module-badge">MODUL 04 · YOUTUBE</span>
+            <h3>Video Pembelajaran</h3>
+            <p>Pelajari penjelasan teknis grafik vektor, matriks piksel, kanal RGB kawah Kelimutu, dan format penyimpanan citra.</p>
+          </div>
+          <a class="module-link" href="pages/video-interaktif.html">Buka Video Pembelajaran →</a>
+        </article>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navigation = document.querySelector('.navigation');
-    if (menuButton && navigation) {
-      menuButton.addEventListener('click', () => {
-        const opened = navigation.classList.toggle('open');
-        menuButton.setAttribute('aria-expanded', String(opened));
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = sidebar.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
       });
     }
   </script>
