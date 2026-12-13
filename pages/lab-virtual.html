@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Virtual | Katalog Citra Digital Kelimutu</title>
+  <style>
+    :root {
+      --primary: #087f83;
+      --primary-dark: #075f63;
+      --ink: #163236;
+      --muted: #557073;
+      --surface: #ffffff;
+      --background: #e6f6ee;
+      --mint-panel: #edf9f3;
+      --line: #c4e4d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.6;
+      text-align: left;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 15px 6%; background: #fff;
+      box-shadow: 0 3px 18px #1234; position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border-radius: 12px; background: var(--primary); color: #fff; font-size: 21px;
+    }
+    .brand-sub { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .navigation { display: flex; flex-wrap: wrap; gap: 16px; }
+    .navigation a { color: #40575b; font-size: 14px; font-weight: 600; }
+    .navigation a:hover, .navigation a.active { color: var(--primary); }
+    .menu-toggle {
+      display: none; border: 0; background: var(--primary); color: white;
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 700;
+    }
+
+    .page-hero {
+      padding: 44px 6% 36px;
+      background: linear-gradient(135deg, #e7f7ef 0%, #d2f0e3 100%);
+      border-bottom: 1px solid #c3e4d6;
+    }
+    .eyebrow {
+      display: inline-block;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #c8ebd9;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .page-hero h1 { margin: 4px 0 8px; font-size: clamp(26px, 3.8vw, 38px); }
+    .page-hero p { max-width: 780px; margin: 0; color: #2f5452; }
+
+    .container { width: min(1180px, 94%); margin: 28px auto 64px; }
+
+    /* Bagian 1: Lab Virtual */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px #173b3b0a;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 19px; }
+    .canvas-stage {
+      background: #101819;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    canvas#labCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: crosshair;
+      display: block;
+    }
+    .pixel-readout {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--mint-panel);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      vertical-align: middle;
+      border: 1px solid #888;
+      margin-right: 6px;
+    }
+    .control-group { margin-bottom: 13px; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover, .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .file-upload {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    canvas#histCanvas {
+      width: 100%;
+      height: 150px;
+      background: #0f1c1d;
+      border-radius: 10px;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* Bagian 2: Materi Bergambar */
+    .section-box {
+      margin-bottom: 36px;
+    }
+    .section-head {
+      background: var(--mint-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { margin: 0 0 4px; font-size: 22px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .materi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px #173b3b08;
+    }
+    .materi-img {
+      width: 100%;
+      height: 165px;
+      display: block;
+      background: #e9f6f0;
+      border-bottom: 1px solid var(--line);
+    }
+    .materi-body {
+      padding: 18px;
+      flex: 1;
+    }
+    .materi-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #e1f4ea;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+    .materi-body h3 { margin: 0 0 8px; font-size: 17px; }
+    .materi-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Bagian 3: Kuis Uji Pemahaman */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px #173b3b0a;
+    }
+    .quiz-item {
+      padding: 16px 0;
+      border-bottom: 1px solid #e3efea;
+    }
+    .quiz-item:last-of-type { border-bottom: 0; }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #f9fcfb;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .opt-label:hover {
+      border-color: var(--primary);
+      background: #eefaf4;
+    }
+    .quiz-result {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--mint-panel);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 14.5px;
+      display: none;
+    }
+    .quiz-result.show { display: block; }
+
+    .site-footer {
+      padding: 22px 6%;
+      background: #173b3b;
+      color: #e9f4f2;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .site-header { flex-wrap: wrap; }
+      .menu-toggle { display: block; }
+      .navigation {
+        display: none; width: 100%; flex-direction: column;
+        gap: 12px; padding: 10px 0;
+      }
+      .navigation.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">K</span>
+      <span>Kelimutu<span class="brand-sub">Katalog Citra Digital</span></span>
+    </a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false">☰</button>
+    <nav class="navigation" id="mainNav">
+      <a href="../index.html">Beranda</a>
+      <a href="katalog.html">Katalog Citra</a>
+      <a href="pengolahan.html">Pengolahan Citra</a>
+      <a class="active" href="lab-virtual.html">Lab Virtual</a>
+      <a href="simulasi-3d.html">Simulasi 3D</a>
+      <a href="video-pembelajaran.html">Video Interaktif</a>
+      <a href="video-interaktif.html">Video Pembelajaran</a>
+      <a href="materi.html">Materi</a>
+      <a href="asisten.html">Asisten</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <span class="eyebrow">LAB VIRTUAL · MATERI BERGAMBAR · KUIS</span>
+    <h1>Lab Virtual &amp; Pembelajaran Pengolahan Citra Digital</h1>
+    <p>Praktikkan pengolahan citra secara langsung, pelajari konsep visual pada setiap kartu materi bergambar, lalu uji pemahaman lewat kuis.</p>
+  </section>
+
+  <main class="container">
+    <!-- 1. LAB VIRTUAL -->
+    <div class="lab-grid">
+      <section class="card">
+        <h2>1. Kanvas Praktik &amp; Inspektor Piksel</h2>
+        <div class="canvas-stage">
+          <canvas id="labCanvas" width="640" height="400"></canvas>
+        </div>
+        <div class="pixel-readout">
+          <span id="coordInfo">Koordinat (X, Y): -, -</span>
+          <span id="rgbInfo"><span class="swatch"></span>RGB: (-, -, -)</span>
+          <span id="avgInfo">Rata-rata RGB: -</span>
+        </div>
+
+        <h2 style="margin-top:20px;">Histogram Distribusi Intensitas RGB</h2>
+        <canvas id="histCanvas" width="600" height="150"></canvas>
+      </section>
+
+      <aside class="card">
+        <h2>Panel Kontrol Filter &amp; Kanal</h2>
+        <label class="file-upload">
+          <strong>Unggah Citra Sendiri (Opsional):</strong><br>
+          <input type="file" id="uploadImage" accept="image/*" style="margin-top:6px;">
+        </label>
+
+        <div class="btn-row" id="modeButtons">
+          <button class="btn active" data-mode="normal">Normal</button>
+          <button class="btn" data-mode="grayscale">Grayscale</button>
+          <button class="btn" data-mode="threshold">Thresholding</button>
+          <button class="btn" data-mode="edge">Deteksi Tepi</button>
+          <button class="btn" data-mode="invert">Negatif</button>
+        </div>
+
+        <div class="control-group">
+          <label><span>Kanal Merah (R)</span><span id="valR">100%</span></label>
+          <input type="range" id="sliderR" min="0" max="200" value="100">
+        </div>
+        <div class="control-group">
+          <label><span>Kanal Hijau (G)</span><span id="valG">100%</span></label>
+          <input type="range" id="sliderG" min="0" max="200" value="100">
+        </div>
+        <div class="control-group">
+          <label><span>Kanal Biru (B)</span><span id="valB">100%</span></label>
+          <input type="range" id="sliderB" min="0" max="200" value="100">
+        </div>
+        <div class="control-group">
+          <label><span>Kecerahan (Brightness)</span><span id="valBright">0</span></label>
+          <input type="range" id="sliderBright" min="-100" max="100" value="0">
+        </div>
+        <div class="control-group">
+          <label><span>Kontras (Contrast)</span><span id="valContrast">0</span></label>
+          <input type="range" id="sliderContrast" min="-100" max="100" value="0">
+        </div>
+        <div class="control-group">
+          <label><span>Ambang Biner (Threshold)</span><span id="valThresh">128</span></label>
+          <input type="range" id="sliderThresh" min="0" max="255" value="128">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="resetBtn">Reset Parameter</button>
+          <button class="btn" id="sampleBtn">Citra Tiga Kawah</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 2. MATERI PEMBELAJARAN BERGAMBAR -->
+    <section class="section-box" aria-label="Materi Pembelajaran Bergambar">
+      <div class="section-head">
+        <h2>2. Materi Pembelajaran Pengolahan Citra (Dengan Ilustrasi)</h2>
+        <p>Setiap topik dilengkapi gambar ilustrasi untuk mengaitkan teori citra digital dengan praktik di kanvas atas.</p>
+      </div>
+
+      <div class="materi-grid">
+        <!-- Materi 1 -->
+        <article class="materi-card">
+          <svg class="materi-img" viewBox="0 0 320 165" role="img" aria-label="Ilustrasi Piksel dan Matriks Citra">
+            <rect width="320" height="165" fill="#e8f6f0"/>
+            <g transform="translate(36, 22)">
+              <rect x="0" y="0" width="30" height="30" fill="#1d4ed8" stroke="#fff"/>
+              <rect x="30" y="0" width="30" height="30" fill="#2563eb" stroke="#fff"/>
+              <rect x="60" y="0" width="30" height="30" fill="#0d9488" stroke="#fff"/>
+              <rect x="0" y="30" width="30" height="30" fill="#1e40af" stroke="#fff"/>
+              <rect x="30" y="30" width="30" height="30" fill="#14b8a6" stroke="#fff"/>
+              <rect x="60" y="30" width="30" height="30" fill="#0f766e" stroke="#fff"/>
+              <rect x="0" y="60" width="30" height="30" fill="#172554" stroke="#fff"/>
+              <rect x="30" y="60" width="30" height="30" fill="#b91c1c" stroke="#fff"/>
+              <rect x="60" y="60" width="30" height="30" fill="#dc2626" stroke="#fff"/>
+            </g>
+            <rect x="150" y="28" width="136" height="82" rx="10" fill="#ffffff" stroke="#b7dfd0"/>
+            <text x="162" y="50" font-size="12" font-weight="bold" fill="#075f63">Matriks Piksel f(x,y)</text>
+            <text x="162" y="70" font-size="11" fill="#183238">• Elemen terkecil citra</text>
+            <text x="162" y="88" font-size="11" fill="#183238">• Posisi baris &amp; kolom</text>
+            <text x="162" y="104" font-size="11" fill="#183238">• Memuat nilai warna</text>
+            <text x="36" y="138" font-size="11" fill="#476264">Zoom in memperlihatkan kotak-kotak piksel penyusun citra</text>
+          </svg>
+          <div class="materi-body">
+            <span class="materi-tag">MATERI 01</span>
+            <h3>Piksel &amp; Matriks Citra</h3>
+            <p>Citra digital tersusun atas grid piksel dua dimensi. Semakin rapat jumlah piksel per area, semakin tinggi detail visual dan resolusinya.</p>
+          </div>
+        </article>
+
+        <!-- Materi 2 -->
+        <article class="materi-card">
+          <svg class="materi-img" viewBox="0 0 320 165" role="img" aria-label="Ilustrasi Model Warna RGB">
+            <rect width="320" height="165" fill="#e8f6f0"/>
+            <circle cx="115" cy="66" r="34" fill="rgba(239,68,68,0.65)"/>
+            <circle cx="143" cy="66" r="34" fill="rgba(34,197,94,0.65)"/>
+            <circle cx="129" cy="92" r="34" fill="rgba(59,130,246,0.65)"/>
+            <rect x="190" y="28" width="102" height="82" rx="10" fill="#ffffff" stroke="#b7dfd0"/>
+            <text x="200" y="48" font-size="11" font-weight="bold" fill="#b91c1c">R: 0 – 255</text>
+            <text x="200" y="68" font-size="11" font-weight="bold" fill="#0f766e">G: 0 – 255</text>
+            <text x="200" y="88" font-size="11" font-weight="bold" fill="#1d4ed8">B: 0 – 255</text>
+            <text x="200" y="104" font-size="10" fill="#557073">24-bit = 16,7 jt warna</text>
+            <text x="36" y="144" font-size="11" fill="#476264">Kombinasi intensitas Red, Green, Blue membentuk warna piksel</text>
+          </svg>
+          <div class="materi-body">
+            <span class="materi-tag">MATERI 02</span>
+            <h3>Model Warna RGB</h3>
+            <p>Setiap kanal R, G, dan B bernilai 0–255. Perubahan kandungan mineral pada air kawah Kelimutu menggeser nilai kanal RGB pada citranya.</p>
+          </div>
+        </article>
+
+        <!-- Materi 3 -->
+        <article class="materi-card">
+          <svg class="materi-img" viewBox="0 0 320 165" role="img" aria-label="Ilustrasi Grayscale dan Thresholding">
+            <rect width="320" height="165" fill="#e8f6f0"/>
+            <rect x="28" y="28" width="120" height="84" rx="8" fill="#1e293b"/>
+            <rect x="38" y="38" width="100" height="64" rx="4" fill="#94a3b8"/>
+            <text x="88" y="75" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">GRAYSCALE</text>
+            <rect x="172" y="28" width="120" height="84" rx="8" fill="#0f172a"/>
+            <circle cx="232" cy="70" r="24" fill="#ffffff"/>
+            <text x="232" y="128" font-size="10" font-weight="bold" fill="#075f63" text-anchor="middle">THRESHOLD (Biner 0 / 255)</text>
+            <text x="28" y="146" font-size="11" fill="#476264">Segmentasi intensitas berdasarkan nilai ambang (threshold)</text>
+          </svg>
+          <div class="materi-body">
+            <span class="materi-tag">MATERI 03</span>
+            <h3>Grayscale &amp; Thresholding</h3>
+            <p>Grayscale menyederhanakan warna menjadi tingkat keabuan, sedangkan thresholding memisahkan piksel menjadi hitam (0) atau putih (255) lewat nilai ambang.</p>
+          </div>
+        </article>
+
+        <!-- Materi 4 -->
+        <article class="materi-card">
+          <svg class="materi-img" viewBox="0 0 320 165" role="img" aria-label="Ilustrasi Histogram Citra">
+            <rect width="320" height="165" fill="#e8f6f0"/>
+            <rect x="28" y="24" width="264" height="96" rx="8" fill="#0f1c1d"/>
+            <polyline points="36,108 68,75 102,92 136,44 170,68 204,52 238,86 282,98"
+              fill="none" stroke="#ff595e" stroke-width="2.2"/>
+            <polyline points="36,112 72,88 108,54 142,78 178,48 212,74 248,62 282,102"
+              fill="none" stroke="#52b788" stroke-width="2.2"/>
+            <polyline points="36,114 74,98 112,80 148,46 184,72 220,64 256,88 282,106"
+              fill="none" stroke="#4ea8de" stroke-width="2.2"/>
+            <text x="28" y="142" font-size="11" fill="#476264">Sumbu X: intensitas (0–255) · Sumbu Y: frekuensi piksel</text>
+          </svg>
+          <div class="materi-body">
+            <span class="materi-tag">MATERI 04</span>
+            <h3>Histogram &amp; Analisis Citra</h3>
+            <p>Histogram menampilkan sebaran frekuensi intensitas warna sehingga perubahan kontras, kecerahan, dan pergeseran warna dapat diukur secara kuantitatif.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. KUIS UJI PEMAHAMAN -->
+    <section class="section-box" aria-label="Kuis Uji Pemahaman">
+      <div class="section-head">
+        <h2>3. Kuis Uji Pemahaman</h2>
+        <p>Jawab pertanyaan berikut berdasarkan praktik di Lab Virtual dan materi bergambar di atas.</p>
+      </div>
+
+      <form class="quiz-card" id="quizForm">
+        <div class="quiz-item">
+          <p class="quiz-q">1. Apa fungsi utama nilai ambang (threshold) pada filter Thresholding?</p>
+          <div class="quiz-options">
+            <label class="opt-label"><input type="radio" name="q1" value="0"> Mengubah intensitas piksel menjadi biner (gelap/terang) berdasarkan batas nilai</label>
+            <label class="opt-label"><input type="radio" name="q1" value="1"> Menambah ukuran file citra secara otomatis</label>
+            <label class="opt-label"><input type="radio" name="q1" value="2"> Menghapus seluruh koordinat (X, Y) gambar</label>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-q">2. Pada model warna RGB, berapakah rentang nilai masing-masing kanal warna?</p>
+          <div class="quiz-options">
+            <label class="opt-label"><input type="radio" name="q2" value="0"> 1 sampai 10</label>
+            <label class="opt-label"><input type="radio" name="q2" value="1"> 0 sampai 255</label>
+            <label class="opt-label"><input type="radio" name="q2" value="2"> -100 sampai 100</label>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-q">3. Informasi apa yang ditampilkan oleh grafik histogram citra digital?</p>
+          <div class="quiz-options">
+            <label class="opt-label"><input type="radio" name="q3" value="0"> Kecepatan internet saat mengunduh gambar</label>
+            <label class="opt-label"><input type="radio" name="q3" value="1"> Distribusi frekuensi nilai intensitas warna pada piksel citra</label>
+            <label class="opt-label"><input type="radio" name="q3" value="2"> Ketinggian permukaan laut di sekitar danau</label>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-q">4. Apa yang terjadi bila jumlah piksel pada luas area citra yang sama semakin banyak?</p>
+          <div class="quiz-options">
+            <label class="opt-label"><input type="radio" name="q4" value="0"> Detail visual / resolusi citra cenderung lebih tinggi</label>
+            <label class="opt-label"><input type="radio" name="q4" value="1"> Warna merah dan biru otomatis hilang</label>
+            <label class="opt-label"><input type="radio" name="q4" value="2"> Citra berubah menjadi format suara</label>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;margin-bottom:0;">
+          <button type="submit" class="btn active">Periksa Jawaban Kuis</button>
+          <button type="button" class="btn" id="resetQuizBtn">Ulangi Kuis</button>
+        </div>
+
+        <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Kelompok 2</span>
+    <span>Katalog Citra Digital Danau Kelimutu</span>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mainNav = document.getElementById('mainNav');
+    menuBtn.addEventListener('click', () => {
+      const opened = mainNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+
+    const canvas = document.getElementById('labCanvas');
+    const ctx = canvas.getContext('2d');
+    const histCanvas = document.getElementById('histCanvas');
+    const hctx = histCanvas.getContext('2d');
+
+    const offscreen = document.createElement('canvas');
+    offscreen.width = canvas.width;
+    offscreen.height = canvas.height;
+    const octx = offscreen.getContext('2d');
+
+    let currentMode = 'normal';
+    const sliders = {
+      r: document.getElementById('sliderR'),
+      g: document.getElementById('sliderG'),
+      b: document.getElementById('sliderB'),
+      bright: document.getElementById('sliderBright'),
+      contrast: document.getElementById('sliderContrast'),
+      thresh: document.getElementById('sliderThresh')
+    };
+
+    function drawKelimutuSynthetic() {
+      const w = offscreen.width;
+      const h = offscreen.height;
+      const sky = octx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#5a7d7c');
+      sky.addColorStop(0.5, '#3b5954');
+      sky.addColorStop(1, '#263b36');
+      octx.fillStyle = sky;
+      octx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 800; i++) {
+        const x = (i * 73) % w;
+        const y = (i * 41) % h;
+        octx.fillStyle = i % 2 === 0 ? 'rgba(28,46,40,0.32)' : 'rgba(110,145,135,0.18)';
+        octx.beginPath();
+        octx.arc(x, y, 16 + (i % 22), 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      drawCrater(150, 225, 88, 66, 'rgb(29, 78, 216)', 'Tiwu Ata Mbupu');
+      drawCrater(335, 195, 102, 76, 'rgb(13, 148, 136)', 'Tiwu Nuwa Muri');
+      drawCrater(505, 235, 85, 62, 'rgb(185, 28, 28)', 'Tiwu Ata Polo');
+    }
+
+    function drawCrater(cx, cy, rx, ry, waterColor, label) {
+      octx.fillStyle = '#4f5d57';
+      octx.beginPath();
+      octx.ellipse(cx, cy, rx + 18, ry + 14, -0.15, 0, Math.PI * 2);
+      octx.fill();
+
+      octx.fillStyle = waterColor;
+      octx.beginPath();
+      octx.ellipse(cx, cy, rx, ry, -0.15, 0, Math.PI * 2);
+      octx.fill();
+
+      octx.fillStyle = '#ffffff';
+      octx.font = 'bold 12px Arial';
+      octx.textAlign = 'center';
+      octx.fillText(label, cx, cy + ry + 26);
+    }
+
+    function clamp(v) {
+      return v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+
+    function processImage() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const src = octx.getImageData(0, 0, w, h);
+      const data = src.data;
+
+      const rScale = Number(sliders.r.value) / 100;
+      const gScale = Number(sliders.g.value) / 100;
+      const bScale = Number(sliders.b.value) / 100;
+      const bright = Number(sliders.bright.value);
+      const contrast = Number(sliders.contrast.value);
+      const thresh = Number(sliders.thresh.value);
+      const factor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+
+      document.getElementById('valR').textContent = sliders.r.value + '%';
+      document.getElementById('valG').textContent = sliders.g.value + '%';
+      document.getElementById('valB').textContent = sliders.b.value + '%';
+      document.getElementById('valBright').textContent = bright;
+      document.getElementById('valContrast').textContent = contrast;
+      document.getElementById('valThresh').textContent = thresh;
+
+      let sumR = 0, sumG = 0, sumB = 0;
+      const pixelCount = w * h;
+
+      for (let i = 0; i < data.length; i += 4) {
+        let r = clamp(factor * (data[i] * rScale - 128) + 128 + bright);
+        let g = clamp(factor * (data[i + 1] * gScale - 128) + 128 + bright);
+        let b = clamp(factor * (data[i + 2] * bScale - 128) + 128 + bright);
+
+        if (currentMode === 'grayscale') {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = g = b = gray;
+        } else if (currentMode === 'threshold') {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          const bin = gray >= thresh ? 255 : 0;
+          r = g = b = bin;
+        } else if (currentMode === 'invert') {
+          r = 255 - r;
+          g = 255 - g;
+          b = 255 - b;
+        }
+
+        data[i] = r;
+        data[i + 1] = g;
+        data[i + 2] = b;
+        sumR += r;
+        sumG += g;
+        sumB += b;
+      }
+
+      if (currentMode === 'edge') {
+        const copy = new Uint8ClampedArray(data);
+        const grayAt = (x, y) => {
+          const idx = (y * w + x) * 4;
+          return 0.299 * copy[idx] + 0.587 * copy[idx + 1] + 0.114 * copy[idx + 2];
+        };
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const gx =
+              -grayAt(x - 1, y - 1) + grayAt(x + 1, y - 1)
+              - 2 * grayAt(x - 1, y) + 2 * grayAt(x + 1, y)
+              - grayAt(x - 1, y + 1) + grayAt(x + 1, y + 1);
+            const gy =
+              -grayAt(x - 1, y - 1) - 2 * grayAt(x, y - 1) - grayAt(x + 1, y - 1)
+              + grayAt(x - 1, y + 1) + 2 * grayAt(x, y + 1) + grayAt(x + 1, y + 1);
+            const mag = clamp(Math.sqrt(gx * gx + gy * gy));
+            const idx = (y * w + x) * 4;
+            data[idx] = data[idx + 1] = data[idx + 2] = mag;
+          }
+        }
+      }
+
+      ctx.putImageData(src, 0, 0);
+      document.getElementById('avgInfo').textContent =
+        `Rata-rata RGB: (${Math.round(sumR / pixelCount)}, ${Math.round(sumG / pixelCount)}, ${Math.round(sumB / pixelCount)})`;
+      drawHistogram(data);
+    }
+
+    function drawHistogram(data) {
+      const histR = new Array(256).fill(0);
+      const histG = new Array(256).fill(0);
+      const histB = new Array(256).fill(0);
+
+      for (let i = 0; i < data.length; i += 4) {
+        histR[data[i]]++;
+        histG[data[i + 1]]++;
+        histB[data[i + 2]]++;
+      }
+
+      const maxVal = Math.max(...histR, ...histG, ...histB, 1);
+      const hw = histCanvas.width;
+      const hh = histCanvas.height;
+      hctx.clearRect(0, 0, hw, hh);
+
+      const drawChannel = (hist, color) => {
+        hctx.strokeStyle = color;
+        hctx.lineWidth = 1.6;
+        hctx.beginPath();
+        for (let i = 0; i < 256; i++) {
+          const x = (i / 255) * hw;
+          const y = hh - (hist[i] / maxVal) * (hh - 12);
+          if (i === 0) hctx.moveTo(x, y);
+          else hctx.lineTo(x, y);
+        }
+        hctx.stroke();
+      };
+
+      drawChannel(histR, '#ff595e');
+      drawChannel(histG, '#52b788');
+      drawChannel(histB, '#4ea8de');
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height);
+      if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+      const pixel = ctx.getImageData(x, y, 1, 1).data;
+      document.getElementById('coordInfo').textContent = `Koordinat (X, Y): ${x}, ${y}`;
+      document.getElementById('rgbInfo').innerHTML =
+        `<span class="swatch" style="background:rgb(${pixel[0]},${pixel[1]},${pixel[2]})"></span>RGB: (${pixel[0]}, ${pixel[1]}, ${pixel[2]})`;
+    });
+
+    Object.values(sliders).forEach(el => el.addEventListener('input', processImage));
+
+    document.getElementById('modeButtons').addEventListener('click', (e) => {
+      if (!e.target.dataset.mode) return;
+      document.querySelectorAll('#modeButtons .btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentMode = e.target.dataset.mode;
+      processImage();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      sliders.r.value = 100;
+      sliders.g.value = 100;
+      sliders.b.value = 100;
+      sliders.bright.value = 0;
+      sliders.contrast.value = 0;
+      sliders.thresh.value = 128;
+      currentMode = 'normal';
+      document.querySelectorAll('#modeButtons .btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-mode="normal"]').classList.add('active');
+      processImage();
+    });
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      drawKelimutuSynthetic();
+      processImage();
+    });
+
+    document.getElementById('uploadImage').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        octx.clearRect(0, 0, offscreen.width, offscreen.height);
+        octx.drawImage(img, 0, 0, offscreen.width, offscreen.height);
+        processImage();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    // Logika Kuis Uji Pemahaman
+    const kunciJawaban = { q1: '0', q2: '1', q3: '1', q4: '0' };
+    const quizForm = document.getElementById('quizForm');
+    const quizResult = document.getElementById('quizResult');
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let benar = 0;
+      const total = Object.keys(kunciJawaban).length;
+
+      for (const [soal, kunci] of Object.entries(kunciJawaban)) {
+        const dipilih = quizForm.querySelector(`input[name="${soal}"]:checked`);
+        if (dipilih && dipilih.value === kunci) benar++;
+      }
+
+      quizResult.classList.add('show');
+      quizResult.textContent =
+        `Skor Anda: ${benar} dari ${total} soal benar (${Math.round((benar / total) * 100)}%). ` +
+        (benar === total
+          ? 'Pemahaman sangat baik!'
+          : 'Silakan tinjau kembali bagian materi bergambar dan coba uji kembali.');
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      quizForm.reset();
+      quizResult.classList.remove('show');
+      quizResult.textContent = '';
+    });
+
+    drawKelimutuSynthetic();
+    processImage();
+  </script>
+</body>
+</html>
